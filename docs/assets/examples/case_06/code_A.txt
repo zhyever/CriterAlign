@@ -1,0 +1,15 @@
+graph TD;
+    Start[Start] --> Input[Enter Username and Password];
+    Input --> Check_Username{Check Username};
+    Check_Username -- Valid --> Check_Password{Check Password};
+    Check_Username -- Invalid --> Invalid_Username[Invalid Username];
+    Input --> Forgot_Password[Forgot Password];
+    Check_Password -- Correct --> Successful_Login[Successful Login];
+    Check_Password -- Incorrect --> Incorrect_Password[Incorrect Password];
+    Invalid_Username --> End[End];
+    Incorrect_Password --> Retry_or_Forgot{Retry or Forgot Password};
+    Retry_or_Forgot -- Retry --> Input;
+    Retry_or_Forgot -- Forgot --> Forgot_Password;
+    Forgot_Password --> Password_Recovery[Password Recovery];
+    Password_Recovery --> End;
+    Successful_Login --> End;

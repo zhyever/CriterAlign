@@ -1,0 +1,36 @@
+[project]
+name = "criteralign"
+version = "0.1.0"
+description = "CriterAlign: a criterion-centric pairwise judge for code-generation human preference prediction."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "pyarrow",
+    "numpy",
+    "scikit-learn",
+    "openai",
+    "Pillow",
+    "tqdm",
+    "pyyaml",
+    "transformers<5",
+    "datasets",
+    "scipy",
+    "litellm",
+    "boto3",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["criteralign*"]
+
+[tool.setuptools.package-data]
+criteralign = [
+    "prompts/*.md",
+    "prompts/**/*.md",
+    "config/judge_model_config.yaml",
+]

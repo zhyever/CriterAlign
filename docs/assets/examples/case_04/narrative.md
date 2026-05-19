@@ -1,0 +1,1 @@
+The monolithic judge picks **A**, disagreeing with the human label (**B**). CriterAlign decomposes the task into 20 atomic pairwise criteria; SCF (swap-consistency filtering) discards 14 order-sensitive ones, leaving 10 stable criterion-level verdicts. Combined with HPAG at the final-judge stage, the synthesis flips back to the human label.

@@ -1,0 +1,1 @@
+Write a C++ program that visualizes cellular automata (Rule 30) and prints each generation as ASCII output.

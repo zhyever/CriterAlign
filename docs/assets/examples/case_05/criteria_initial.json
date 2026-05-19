@@ -1,0 +1,274 @@
+[
+  {
+    "id": "c1",
+    "criterion": "The solution runs without errors and produces a visible output.",
+    "rationale": "Functional correctness is the primary concern; a solution that fails to execute or produce output cannot meet user needs.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c2",
+    "criterion": "The visual output shows a functional game with cars moving and interacting with traffic lights.",
+    "rationale": "The task requires a visual simulation, so the output must demonstrate active cars and traffic lights.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c3",
+    "criterion": "Cars stop at red traffic lights and resume movement at green lights.",
+    "rationale": "This is a core requirement of the task\u2014cars must obey traffic rules.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c4",
+    "criterion": "Cars avoid collisions with other cars.",
+    "rationale": "Collision avoidance is a key feature of the simulation, ensuring realistic traffic behavior.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c5",
+    "criterion": "The solution implements a grid of roads with clear lane markings.",
+    "rationale": "The task specifies a grid of roads, so the visual layout must reflect this structure.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c6",
+    "criterion": "Traffic lights cycle through red and green states correctly.",
+    "rationale": "Proper traffic light behavior is essential for simulating traffic flow.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c7",
+    "criterion": "Cars wrap around the screen when reaching the edges, maintaining continuous movement.",
+    "rationale": "Wrapping ensures a seamless simulation without artificial boundaries.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c8",
+    "criterion": "The number of cars in the simulation is sufficient to demonstrate traffic dynamics.",
+    "rationale": "Too few cars might not showcase realistic traffic behavior, while too many could cause clutter.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c9",
+    "criterion": "The solution uses consistent and readable variable names and structure.",
+    "rationale": "Readable code is easier to understand and maintain, which matters for long-term usability.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c10",
+    "criterion": "The solution avoids hardcoding values that could easily vary (e.g., grid size, car count).",
+    "rationale": "Flexibility in parameters makes the simulation adaptable to different scenarios.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c11",
+    "criterion": "The solution includes comments explaining key logic or complex sections.",
+    "rationale": "Comments enhance explainability, making the code easier for others to understand.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c12",
+    "criterion": "The solution maintains a clean separation between game logic and rendering code.",
+    "rationale": "Separation of concerns improves maintainability and scalability.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c13",
+    "criterion": "The solution handles edge cases, such as cars approaching multiple traffic lights simultaneously.",
+    "rationale": "Edge cases ensure robustness and prevent unexpected behavior.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c14",
+    "criterion": "The solution demonstrates smooth animation with no noticeable lag or jitter.",
+    "rationale": "Smooth animation enhances the user experience and realism of the simulation.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c15",
+    "criterion": "The solution adheres to the specified FPS rate for consistent simulation speed.",
+    "rationale": "Consistent FPS ensures predictable behavior across different systems.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c16",
+    "criterion": "The solution uses a grid-based approach for efficient collision detection and traffic management.",
+    "rationale": "Grid-based systems simplify spatial reasoning and improve performance.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c17",
+    "criterion": "The solution ensures that cars do not overlap with road boundaries or obstacles.",
+    "rationale": "Proper boundary handling prevents unrealistic behavior and improves visual clarity.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c18",
+    "criterion": "The solution provides clear visual feedback for traffic light states (red/green).",
+    "rationale": "Clear visual cues are crucial for understanding the simulation's state.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c19",
+    "criterion": "The solution avoids unnecessary complexity or redundancy in implementation.",
+    "rationale": "Simple, elegant solutions are easier to maintain and debug.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c20",
+    "criterion": "The solution ensures that cars do not get stuck indefinitely due to traffic conditions.",
+    "rationale": "Preventing deadlocks ensures the simulation remains dynamic and engaging.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  }
+]

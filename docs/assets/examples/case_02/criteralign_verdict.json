@@ -1,0 +1,20 @@
+{
+  "judgment": "vote_model_B",
+  "rationale": "Solution B is clearly better overall due to its adherence to the stated requirements and superior handling of key functionalities. First, Solution B correctly implements the handling of newline characters (`\n`), allowing for multi-line text display, whereas Solution A does not address this requirement at all. This is a significant functional gap that directly impacts the user experience, as the ability to type and display multi-line text is essential for a comprehensive on-screen keyboard application. Additionally, Solution B demonstrates a more straightforward and efficient approach to meeting the core requirements without unnecessary complexity, as noted in the criterion evaluation. While Solution A separates concerns effectively through its use of a `KeyboardTracker` class, this separation does not compensate for its failure to handle newlines or its potentially over-engineered approach. From a visual perspective, both solutions provide a basic on-screen keyboard interface, but neither exhibits particularly engaging or innovative visuals. However, since Solution B fulfills the functional requirements more completely and efficiently, it emerges as the stronger choice. Therefore, Solution B is the overall winner.",
+  "metadata": {
+    "n_iterations": 2,
+    "n_initial_criteria": 20,
+    "n_final_criteria": 3,
+    "n_ties_decomposed": 5,
+    "n_ties_remaining": 0,
+    "n_sub_criteria_generated": 10,
+    "n_sub_criteria_accepted": 8,
+    "n_rejected_redundancy": 2,
+    "n_rejected_conflicting": 0,
+    "consecutive_rejections_at_termination": 0,
+    "tie_rate_initial": 0.25,
+    "tie_rate_final": 0.0,
+    "n_position_swap_consistent": 3,
+    "n_position_swap_filtered": 20
+  }
+}

@@ -1,0 +1,3 @@
+# GitHub Pages serves files in /docs directly when this file is present.
+# Setting `theme: null` keeps Jekyll from wrapping our hand-written index.html.
+theme: null

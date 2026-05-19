@@ -1,0 +1,279 @@
+[
+  {
+    "id": "c1",
+    "criterion": "The solution runs without errors during execution.",
+    "rationale": "Functional correctness is essential for any application, especially one involving data processing and visualization.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c2",
+    "criterion": "The solution provides a clear and functional interface for uploading a CSV file.",
+    "rationale": "The ability to upload a CSV is a core requirement, and the interface should be intuitive and error-free.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c3",
+    "criterion": "The solution displays the uploaded or dummy inventory data in a readable format.",
+    "rationale": "Users need to see their data clearly to interact with it effectively.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c4",
+    "criterion": "The solution calculates and displays low-stock alerts based on a configurable threshold.",
+    "rationale": "Low-stock alerts are a key feature, and the threshold should be adjustable to meet different business needs.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c5",
+    "criterion": "The solution calculates and displays the total stock value correctly.",
+    "rationale": "Total stock value is a critical metric for inventory management.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c6",
+    "criterion": "The solution generates a bar chart showing stock levels by category.",
+    "rationale": "Visualizing stock levels by category helps users understand inventory distribution.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c7",
+    "criterion": "The solution includes an editable table interface for modifying quantities and prices.",
+    "rationale": "An interactive table is necessary for allowing users to update inventory details.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c8",
+    "criterion": "The solution allows users to download the updated inventory as a CSV file.",
+    "rationale": "Downloading updated data is a required feature for saving changes.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c9",
+    "criterion": "The solution provides a clear and intuitive layout for navigating between sections (e.g., metrics, charts, table).",
+    "rationale": "A well-organized UI enhances user experience and ease of use.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c10",
+    "criterion": "The solution includes a mechanism for handling missing or invalid data gracefully.",
+    "rationale": "Inventory data can contain errors, and the app should handle them without crashing.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c11",
+    "criterion": "The solution uses consistent styling and formatting across all elements (e.g., fonts, colors, spacing).",
+    "rationale": "Consistent design improves the professional appearance and usability of the app.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c12",
+    "criterion": "The solution includes tooltips or explanations for less obvious features (e.g., how to use the slider for low-stock alerts).",
+    "rationale": "Helpful hints improve user understanding and reduce confusion.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c13",
+    "criterion": "The solution ensures that the bar chart labels and axes are clear and legible.",
+    "rationale": "A well-labeled chart is crucial for accurate interpretation of data.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c14",
+    "criterion": "The solution allows users to dynamically adjust the low-stock alert threshold and reflects changes immediately.",
+    "rationale": "Dynamic adjustment of thresholds enhances flexibility and user control.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c15",
+    "criterion": "The solution maintains data integrity when editing the table (e.g., prevents negative quantities or invalid price entries).",
+    "rationale": "Ensuring data validity is critical for accurate inventory tracking.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c16",
+    "criterion": "The solution includes a clear indication when the dummy data is being used instead of uploaded data.",
+    "rationale": "Users should know whether they are working with real or test data.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c17",
+    "criterion": "The solution ensures that the downloaded CSV file contains the latest updates made in the table.",
+    "rationale": "The exported data must reflect all user modifications.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c18",
+    "criterion": "The solution avoids redundant or unnecessary computations that could slow down performance.",
+    "rationale": "Efficiency is important, especially with larger datasets.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c19",
+    "criterion": "The solution includes comments or documentation explaining key parts of the code.",
+    "rationale": "Readable code is easier to maintain and debug.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c20",
+    "criterion": "The solution adheres to the stated requirements without adding unnecessary features.",
+    "rationale": "Over-engineering can complicate the app unnecessarily.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  }
+]

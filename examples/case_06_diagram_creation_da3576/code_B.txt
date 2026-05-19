@@ -1,0 +1,54 @@
+flowchart TD
+    A([Start]) --> B[Enter Username]
+    B --> C{Username Exists?}
+    
+    C -->|Username Valid| D[Prompt for Password]
+    C -->|Username Invalid| E[Display 'Username Not Found' Error]
+    
+    D --> |Forgot Password?| L[Click 'Forgot Password']
+    L --> M[Choose Reset Method]
+    M --> N{Reset Method}
+    
+    N -->|Email| O[Send Password Reset Link]
+    N -->|Phone| P[Send SMS Reset Code]
+    N -->|Security Questions| Q[Verify Security Questions]
+    
+    O --> R[Verify Email Link]
+    P --> S[Enter SMS Code]
+    Q --> T[Answer Security Questions]
+    
+    R --> U{Link Valid?}
+    S --> V{Code Correct?}
+    T --> W{Answers Correct?}
+    
+    U -->|Valid| X[Allow Password Reset]
+    U -->|Expired| Y[Resend Reset Link]
+    
+    V -->|Correct| X
+    V -->|Incorrect| Z[Resend SMS Code]
+    
+    W -->|Correct| X
+    W -->|Incorrect| AA[Limit Reset Attempts]
+    
+    D --> F{Password Correct?}
+    
+    F -->|Password Correct| G[Authentication Successful]
+    F -->|Password Incorrect| H[Display 'Incorrect Password' Error]
+    
+    G --> I[Access Granted]
+    I --> J([End: Logged In])
+    
+    E --> K([End: Login Failed])
+    H --> K
+    X --> K
+    Y --> M
+    Z --> P
+    AA --> K
+    
+    style A fill:#e6f3ff,stroke:#0066cc,stroke-width:2px
+    style J fill:#e6f7e6,stroke:#00cc00,stroke-width:2px
+    style K fill:#ffe6e6,stroke:#cc0000,stroke-width:2px
+    
+    style C stroke:#ff9900,stroke-width:2px
+    style F stroke:#ff9900,stroke-width:2px
+    style N stroke:#4CAF50,stroke-width:2px

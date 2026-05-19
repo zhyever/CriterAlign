@@ -1,0 +1,270 @@
+[
+  {
+    "id": "c1",
+    "criterion": "The solution produces the expected ASCII output for Rule 30 cellular automata.",
+    "rationale": "This is the core functionality required by the task, and correctness of the output directly impacts user satisfaction.",
+    "evidence_basis": [
+      "instruction",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c2",
+    "criterion": "The solution runs without errors during execution.",
+    "rationale": "A solution that fails to execute properly cannot meet the user's needs, making this a critical criterion.",
+    "evidence_basis": [
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c3",
+    "criterion": "The solution adheres to the specified number of generations and cells as per the task requirements.",
+    "rationale": "The task specifies the number of generations and cells, and deviations from these parameters would affect correctness.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c4",
+    "criterion": "The solution correctly implements Rule 30 logic for determining the next state of each cell.",
+    "rationale": "Accurate implementation of Rule 30 is essential for generating the correct pattern, which is the purpose of the task.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c5",
+    "criterion": "The solution handles edge cases (e.g., boundaries of the grid) appropriately.",
+    "rationale": "Edge cases are crucial for correctness, especially in cellular automata where boundary conditions can affect the pattern.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c6",
+    "criterion": "The solution uses a clear and understandable representation for live/dead cells (e.g., '#', '.', 'X').",
+    "rationale": "Clarity in representation makes the output easier to interpret, enhancing user experience.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c7",
+    "criterion": "The solution includes padding or formatting to ensure the output is visually aligned and readable.",
+    "rationale": "Proper alignment and formatting improve the visual appeal and usability of the output.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c8",
+    "criterion": "The solution avoids unnecessary complexity in the implementation of Rule 30 logic.",
+    "rationale": "Simpler implementations are easier to understand and maintain, which is beneficial for users who might need to modify the code.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c9",
+    "criterion": "The solution uses consistent and meaningful variable names throughout the code.",
+    "rationale": "Meaningful variable names enhance code readability and maintainability, which are important for long-term usability.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c10",
+    "criterion": "The solution includes comments explaining key parts of the code, particularly the Rule 30 logic.",
+    "rationale": "Comments help users understand the code, especially for complex logic like Rule 30, improving transparency and maintainability.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c11",
+    "criterion": "The solution uses ANSI escape codes effectively to add color to the output, if implemented.",
+    "rationale": "Color enhances visual appeal and makes the output more engaging, provided it is done correctly and consistently.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c12",
+    "criterion": "The solution ensures that the output is visually centered or aligned properly.",
+    "rationale": "Alignment improves the aesthetic quality of the output, making it more pleasing to the eye.",
+    "evidence_basis": [
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c13",
+    "criterion": "The solution avoids hardcoding values that could be parameterized (e.g., number of generations, number of cells).",
+    "rationale": "Parameterizing values allows for flexibility and customization, which is valuable for users who might want to experiment with different configurations.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c14",
+    "criterion": "The solution maintains a clean and organized structure, separating concerns like initialization, computation, and output.",
+    "rationale": "Good organization improves readability and maintainability, making the code easier to work with.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c15",
+    "criterion": "The solution avoids redundant or unnecessary computations (e.g., recalculating values unnecessarily).",
+    "rationale": "Efficiency in computation is important, especially for larger numbers of generations or cells.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c16",
+    "criterion": "The solution provides a clear and concise explanation of how Rule 30 works within the comments or documentation.",
+    "rationale": "Educational value through explanations can enhance the user's understanding of the underlying concept.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c17",
+    "criterion": "The solution ensures that the output is consistent across multiple executions with the same input parameters.",
+    "rationale": "Reproducibility is important for verifying correctness and ensuring reliability.",
+    "evidence_basis": [
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c18",
+    "criterion": "The solution avoids reliance on non-standard libraries or dependencies beyond the standard C++ library.",
+    "rationale": "Using only standard libraries ensures portability and reduces setup complexity for users.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c19",
+    "criterion": "The solution includes a header or comment block explaining the purpose and usage of the program.",
+    "rationale": "Documentation helps users understand the program's purpose and how to use it, improving usability.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c20",
+    "criterion": "The solution ensures that the output is visually appealing and easy to interpret, even for large numbers of generations.",
+    "rationale": "Aesthetics and clarity are important for tasks involving visual output, as they directly impact user satisfaction.",
+    "evidence_basis": [
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  }
+]

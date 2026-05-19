@@ -1,0 +1,259 @@
+[
+  {
+    "criterion_id": "c1",
+    "label": null,
+    "criterion": "The solution runs without errors during execution.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A executes without any visible errors in the provided screenshot, and the code structure appears robust. In contrast, Solution B's screenshot shows an empty interface, suggesting potential issues with loading or displaying content, which may indicate an execution error or incomplete implementation.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c2",
+    "label": null,
+    "criterion": "The solution provides a clear and functional interface for uploading a CSV file.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A presents a clear and functional file uploader with a drag-and-drop option and a 'Browse files' button, as seen in the screenshot. Solution B also has a file uploader, but its interface is less prominent and integrated within a sidebar, which might make it less discoverable compared to Solution A.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c3",
+    "label": null,
+    "criterion": "The solution displays the uploaded or dummy inventory data in a readable format.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A displays the inventory data in a clear tabular format with proper column headers and alignment, as seen in the screenshot. Solution B's screenshot does not show any data, indicating that the display functionality is either not implemented or not triggered in the provided view.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c4",
+    "label": null,
+    "criterion": "The solution calculates and displays low-stock alerts based on a configurable threshold.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B implements a slider for setting a configurable threshold for low-stock alerts, which is a more user-friendly and dynamic approach. Solution A uses a fixed threshold and does not provide a way for users to adjust it interactively.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "OTHERS"
+  },
+  {
+    "criterion_id": "c5",
+    "label": null,
+    "criterion": "The solution calculates and displays the total stock value correctly.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions calculate the total stock value correctly, as indicated by their respective code implementations. There are no discrepancies in the calculations or outputs observed in the screenshots.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c6",
+    "label": null,
+    "criterion": "The solution generates a bar chart showing stock levels by category.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A generates a bar chart using Streamlit's built-in `st.bar_chart` function, which is cleaner and more integrated with the Streamlit framework. Solution B uses Matplotlib, which requires additional setup and may lead to less seamless integration, as evidenced by the lack of a visible chart in the screenshot.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c7",
+    "label": null,
+    "criterion": "The solution includes an editable table interface for modifying quantities and prices.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B uses Streamlit's `st.data_editor`, which provides a more polished and interactive table interface for editing quantities and prices. Solution A uses a custom implementation with expanders and number inputs, which is less intuitive and harder to navigate compared to B's approach.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c8",
+    "label": null,
+    "criterion": "The solution allows users to download the updated inventory as a CSV file.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions implement a download button for exporting the updated inventory as a CSV file. The code for both solutions shows that this functionality is correctly implemented, and there are no visible issues in the screenshots.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "OTHERS"
+  },
+  {
+    "criterion_id": "c9",
+    "label": null,
+    "criterion": "The solution provides a clear and intuitive layout for navigating between sections (e.g., metrics, charts, table).",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A organizes the sections (metrics, charts, table) in a linear, top-to-bottom flow, which is straightforward and easy to follow. Solution B's layout, with a sidebar for data input, feels less intuitive for navigating between sections, especially since the main content area remains largely empty in the provided screenshot.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c10",
+    "label": null,
+    "criterion": "The solution includes a mechanism for handling missing or invalid data gracefully.",
+    "judgment": "insufficient_evidence",
+    "confidence": "low",
+    "rationale": "Neither solution explicitly demonstrates handling of missing or invalid data in the provided code or screenshots. While both solutions include some validation (e.g., non-negative quantities), there is no clear evidence of robust error handling mechanisms.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c11",
+    "label": null,
+    "criterion": "The solution uses consistent styling and formatting across all elements (e.g., fonts, colors, spacing).",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A maintains a consistent and clean design throughout, with uniform spacing, font sizes, and color schemes. Solution B's design, particularly the sidebar and main content area, appears less cohesive and polished compared to A.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c12",
+    "label": null,
+    "criterion": "The solution includes tooltips or explanations for less obvious features (e.g., how to use the slider for low-stock alerts).",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B includes a slider for adjusting the low-stock alert threshold, which is accompanied by a clear label ('Low Stock Alert Threshold'). Solution A lacks such explanatory elements for its features.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c13",
+    "label": null,
+    "criterion": "The solution ensures that the bar chart labels and axes are clear and legible.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A uses Streamlit's `st.bar_chart` function, which automatically generates clear and legible labels and axes. Solution B's Matplotlib-based chart is not visible in the screenshot, so its labeling cannot be assessed.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c14",
+    "label": null,
+    "criterion": "The solution allows users to dynamically adjust the low-stock alert threshold and reflects changes immediately.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B uses a slider for dynamically adjusting the low-stock alert threshold, and the metrics section reflects these changes in real-time. Solution A does not provide a dynamic adjustment mechanism for the threshold.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "OTHERS"
+  },
+  {
+    "criterion_id": "c15",
+    "label": null,
+    "criterion": "The solution ensures that the table editing maintains data integrity (e.g., prevents negative quantities or invalid price entries).",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A explicitly sets a minimum value of 0 for quantity and price inputs, ensuring data integrity. Solution B's `st.data_editor` does not appear to enforce such constraints based on the provided code and screenshot.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c16",
+    "label": null,
+    "criterion": "The solution includes a clear indication when the dummy data is being used instead of uploaded data.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B explicitly shows a checkbox labeled 'Use Dummy Data' and provides feedback ('Using dummy data') when this option is selected. Solution A does not have a clear indicator for when dummy data is being used.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c17",
+    "label": null,
+    "criterion": "The solution ensures that the downloaded CSV file contains the latest updates made in the table.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions implement functionality to download the updated inventory as a CSV file, and there is no evidence in the code or screenshots suggesting that one solution fails to include the latest updates.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c18",
+    "label": null,
+    "criterion": "The solution avoids redundant or unnecessary computations that could slow down performance.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A avoids redundant computations by storing the dataframe in `st.session_state`. Solution B recalculates metrics every time the data is modified, which could lead to unnecessary recomputations, especially with larger datasets.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "efficiency"
+  },
+  {
+    "criterion_id": "c19",
+    "label": null,
+    "criterion": "The solution includes comments or documentation explaining key parts of the code.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions include comments explaining key functions and sections of the code. Neither solution is significantly more or less documented than the other.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "explainability"
+  },
+  {
+    "criterion_id": "c20",
+    "label": null,
+    "criterion": "The solution adheres to the stated requirements without adding unnecessary features.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A adheres closely to the requirements without adding unnecessary features. Solution B includes a sidebar for data input, which, while functional, adds complexity that is not strictly required by the prompt.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "OTHERS"
+  }
+]

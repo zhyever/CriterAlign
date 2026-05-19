@@ -1,0 +1,19 @@
+# Minimal pip requirements for CriterAlign.
+# Prefer the pixi path (see pixi.toml + README) if you can — it pins the full
+# vLLM/torch stack to known-good versions for the primary judge. This file is
+# the fallback for plain pip users.
+
+pyarrow
+numpy
+scikit-learn
+openai>=1.0
+Pillow
+tqdm
+pyyaml
+transformers<5
+datasets
+scipy
+litellm
+boto3
+# Install vllm separately if you want to serve the judge locally:
+#   pip install "vllm==0.8.5.post1"

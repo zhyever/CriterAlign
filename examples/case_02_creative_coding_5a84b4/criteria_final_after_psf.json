@@ -1,0 +1,45 @@
+[
+  {
+    "id": "c13",
+    "criterion": "The solution's code is structured in a way that separates concerns (e.g., rendering, logic, input handling).",
+    "rationale": "Good structure improves maintainability and readability, making the solution easier to extend or debug.",
+    "evidence_basis": [
+      "instruction",
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c17",
+    "criterion": "The solution's implementation adheres to the stated requirements without unnecessary complexity.",
+    "rationale": "Solutions that meet requirements efficiently are generally preferred over overly complex ones.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t22",
+    "criterion": "The solution handles newline characters (`\n`) correctly by updating the display to show multi-line text.",
+    "rationale": "This sub-criterion targets the behavior of the solution when users press the Enter key, which may affect the real-time display differently.",
+    "evidence_basis": [
+      "code",
+      "artifact_screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  }
+]

@@ -1,0 +1,1819 @@
+[
+  {
+    "id": "case_01",
+    "folder": "assets/examples/case_01",
+    "session_id": "cpp",
+    "instruction": "Write a C++ program that visualizes cellular automata (Rule 30) and prints each generation as ASCII output.",
+    "category": "creative_coding",
+    "model_A": "gemini-2.0-flash-001",
+    "model_B": "o1-2024-12-17",
+    "human_vote": "vote_model_B",
+    "monolithic_vote": "vote_model_A",
+    "criteralign_vote": "vote_model_B",
+    "code_A_path": "code_A.cpp",
+    "code_B_path": "code_B.cpp",
+    "code_A_lang": "cpp",
+    "code_B_lang": "cpp",
+    "has_screenshot_A": false,
+    "has_screenshot_B": false,
+    "has_exec_A": true,
+    "has_exec_B": true,
+    "exec_A_path": "exec_A_output.txt",
+    "exec_B_path": "exec_B_output_stripped.txt",
+    "mono_rationale": "Both solutions implement the visualization of Rule 30 cellular automata using ASCII output, but Solution A is more straightforward and adheres more closely to the requirements specified in the instruction. Solution A uses a clean and simple approach by representing live cells with '#' and dead cells with spaces, which is consistent with the typical ASCII representation of cellular automata. It also avoids unnecessary complexity such as color coding, which was not requested in the instruction. The logic in Solution A is easy to follow, with a clear separation between the rule application and the printing of generations. In contrast, Solution B introduces ANSI escape codes for color formatting ('X' for live cells and '.' for dead cells), which adds visual flair but is not part of the original request. While the color coding might enhance the visual appeal, it deviates from the simplicity required by the task. Additionally, Solution B's use of modulo operations for boundary conditions is slightly more complex than necessary for this specific problem, where padding could suffice. Overall, Solution A is more aligned with the user's request for a basic ASCII visualization of Rule 30, making it the clearer choice.",
+    "criteralign_rationale": "Solution B is clearly superior overall due to its adherence to the requirements and its enhanced visual appeal. First, Solution B correctly implements Rule 30 with consistent boundary handling using modular arithmetic, which ensures that the left and right neighbors wrap around the array. This is a significant improvement over Solution A, which treats edge cells as always 'false', deviating from the expected behavior of Rule 30 simulations. Second, Solution B uses ANSI escape codes to color live cells green and dead cells black, making the output visually appealing and easier to interpret, especially for larger numbers of generations. This is a strong advantage over Solution A, which relies solely on ASCII characters ('#' and ' '). Third, Solution B ensures that the output remains consistent when the number of generations or cells is increased, thanks to its fixed-width grid and wrap-around boundary conditions. In contrast, Solution A's variable-width approach could lead to misalignment or inconsistent spacing with larger configurations. Although both solutions lack dynamic runtime adjustment mechanisms, Solution B's use of ANSI escape codes and modular arithmetic indicates a more robust and extensible design. Overall, Solution B's consistency, visual appeal, and robustness make it the clear winner.",
+    "criteria_final": [
+      {
+        "id": "c11",
+        "criterion": "The solution uses ANSI escape codes effectively to add color to the output, if implemented.",
+        "rationale": "Color enhances visual appeal and makes the output more engaging, provided it is done correctly and consistently.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c20",
+        "criterion": "The solution ensures that the output is visually appealing and easy to interpret, even for large numbers of generations.",
+        "rationale": "Aesthetics and clarity are important for tasks involving visual output, as they directly impact user satisfaction.",
+        "evidence_basis": [
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t24",
+        "criterion": "The solution ensures that the output remains consistent when the number of generations or cells is increased beyond the current configuration.",
+        "rationale": "Both solutions work for their respective configurations, but they may differ in scalability or robustness when handling larger inputs.",
+        "evidence_basis": [
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t27",
+        "criterion": "The solution provides a mechanism to dynamically adjust the number of generations or cells at runtime, rather than relying on hardcoded values.",
+        "rationale": "Both solutions hardcode values, but they may differ in their potential to extend functionality for dynamic configuration.",
+        "evidence_basis": [
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t38",
+        "criterion": "The solution ensures that the Rule 30 logic is applied consistently across all cells, including those near the boundaries, without introducing any hidden randomness or variability.",
+        "rationale": "This sub-criterion focuses on the consistency of the Rule 30 logic application, ensuring that no implicit randomness (e.g., uninitialized memory) affects the results.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      }
+    ],
+    "criterion_judgments_final": [
+      {
+        "criterion_id": "c11",
+        "label": null,
+        "criterion": "The solution uses ANSI escape codes effectively to add color to the output, if implemented.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B effectively uses ANSI escape codes to color live cells green and dead cells black, enhancing the visual appeal of the output. Solution A does not use ANSI escape codes, relying solely on ASCII characters. While ANSI escape codes are optional, their use in Solution B improves the visual experience.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "c20",
+        "label": null,
+        "criterion": "The solution ensures that the output is visually appealing and easy to interpret, even for large numbers of generations.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses ANSI escape codes to color the output, which enhances visual appeal and makes it easier to interpret, especially for larger numbers of generations. Solution A relies solely on ASCII characters, which is functional but less visually engaging compared to colored output.",
+        "evidence_basis": [
+          "execution_output"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "t24",
+        "label": null,
+        "criterion": "The solution ensures that the output remains consistent when the number of generations or cells is increased beyond the current configuration.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses a fixed-width grid with wrap-around boundary conditions, ensuring that increasing the number of generations or cells will not disrupt the output format. In contrast, Solution A uses a variable-width approach that could lead to misalignment or inconsistent spacing if the number of cells is significantly increased. Therefore, Solution B is more robust in handling larger configurations.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "t27",
+        "label": null,
+        "criterion": "The solution provides a mechanism to dynamically adjust the number of generations or cells at runtime, rather than relying on hardcoded values.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Neither solution provides a mechanism for dynamic adjustment of generations or cells at runtime. However, Solution B's use of ANSI escape codes suggests a more advanced setup that could potentially include runtime configuration in a broader context, making it slightly more likely to support such features in an extended version. Nonetheless, neither solution currently implements this feature, so the decision is based on potential future extensibility.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "OTHERS"
+      },
+      {
+        "criterion_id": "t38",
+        "label": null,
+        "criterion": "The solution ensures that the Rule 30 logic is applied consistently across all cells, including those near the boundaries, without introducing any hidden randomness or variability.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B applies Rule 30 consistently across all cells, including boundary conditions, by using modular arithmetic (`(i - 1 + width) % width` and `(i + 1) % width`) to handle edge cases. This ensures that the left and right neighbors wrap around the array, maintaining consistent behavior at the boundaries. In contrast, Solution A treats edge cells as always 'false', which introduces a fixed boundary condition rather than wrapping. While this may not necessarily introduce randomness, it deviates from the expected behavior of Rule 30 simulations where boundaries typically wrap around. Therefore, Solution B's approach is more consistent with standard Rule 30 implementations.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "mapped_aspect": "correctness"
+      }
+    ],
+    "psf_metadata": {
+      "n_position_swap_filtered": 21,
+      "n_initial_criteria": 20,
+      "n_final_criteria": 5
+    },
+    "narrative": "The monolithic judge picks **A**, disagreeing with the human label (**B**). CriterAlign decomposes the task into 20 atomic pairwise criteria; SCF (swap-consistency filtering) discards 21 order-sensitive ones, leaving 5 stable criterion-level verdicts. Combined with HPAG at the final-judge stage, the synthesis flips back to the human label."
+  },
+  {
+    "instruction": "Write a Python program that displays an on-screen keyboard and tracks all keys pressed by the user. The program should:\n    Display a visual keyboard that highlights keys as they are pressed.\n    Show the text being typed in real-time.\n    Calculate and display the typing speed in words per minute (WPM).",
+    "category": "creative_coding",
+    "model_A": "claude-3-5-haiku-20241022",
+    "model_B": "o1-mini-2024-09-12",
+    "human_vote": "vote_model_B",
+    "monolithic_vote": "vote_model_A",
+    "criteralign_vote": "vote_model_B",
+    "code_A_path": "code_A.py",
+    "code_B_path": "code_B.txt",
+    "code_A_lang": "py",
+    "code_B_lang": "txt",
+    "has_screenshot_A": true,
+    "has_screenshot_B": true,
+    "has_exec_A": true,
+    "has_exec_B": true,
+    "mono_rationale": "Both solutions implement the core requirements of displaying an on-screen keyboard, tracking key presses, showing typed text in real-time, and calculating typing speed in WPM. However, Solution A demonstrates a more comprehensive and accurate implementation of the requested features compared to Solution B. Specifically, Solution A includes a more detailed and realistic keyboard layout that closely mimics a standard QWERTY keyboard, including proper spacing and positioning for keys like the space bar and punctuation. Additionally, Solution A handles key highlighting effectively, ensuring that pressed keys are visually distinct, which enhances usability. The WPM calculation in Solution A also appears more robust, as it accounts for edge cases such as very short typing durations. In contrast, Solution B has a simpler keyboard layout that lacks some essential keys (e.g., numbers and symbols), and its WPM display is less prominent. Furthermore, Solution A provides a cleaner separation between the keyboard and the typed text display, improving the overall UI/UX. While both solutions are functional, Solution A's attention to detail and adherence to the original request makes it the clearer winner.",
+    "criteralign_rationale": "Solution B is clearly better overall due to its adherence to the stated requirements and superior handling of key functionalities. First, Solution B correctly implements the handling of newline characters (`\n`), allowing for multi-line text display, whereas Solution A does not address this requirement at all. This is a significant functional gap that directly impacts the user experience, as the ability to type and display multi-line text is essential for a comprehensive on-screen keyboard application. Additionally, Solution B demonstrates a more straightforward and efficient approach to meeting the core requirements without unnecessary complexity, as noted in the criterion evaluation. While Solution A separates concerns effectively through its use of a `KeyboardTracker` class, this separation does not compensate for its failure to handle newlines or its potentially over-engineered approach. From a visual perspective, both solutions provide a basic on-screen keyboard interface, but neither exhibits particularly engaging or innovative visuals. However, since Solution B fulfills the functional requirements more completely and efficiently, it emerges as the stronger choice. Therefore, Solution B is the overall winner.",
+    "criteria_final": [
+      {
+        "id": "c13",
+        "criterion": "The solution's code is structured in a way that separates concerns (e.g., rendering, logic, input handling).",
+        "rationale": "Good structure improves maintainability and readability, making the solution easier to extend or debug.",
+        "evidence_basis": [
+          "instruction",
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c17",
+        "criterion": "The solution's implementation adheres to the stated requirements without unnecessary complexity.",
+        "rationale": "Solutions that meet requirements efficiently are generally preferred over overly complex ones.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t22",
+        "criterion": "The solution handles newline characters (`\n`) correctly by updating the display to show multi-line text.",
+        "rationale": "This sub-criterion targets the behavior of the solution when users press the Enter key, which may affect the real-time display differently.",
+        "evidence_basis": [
+          "code",
+          "artifact_screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      }
+    ],
+    "criterion_judgments_final": [
+      {
+        "criterion_id": "c13",
+        "label": null,
+        "criterion": "The solution's code is structured in a way that separates concerns (e.g., rendering, logic, input handling).",
+        "judgment": "A",
+        "confidence": "high",
+        "rationale": "Solution A separates concerns effectively by using a `KeyboardTracker` class with distinct methods for rendering (`draw_keyboard`, `render_text`) and logic (`calculate_wpm`). Solution B mixes rendering and logic within the main loop, making it less modular and harder to maintain.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "maintainability"
+      },
+      {
+        "criterion_id": "c17",
+        "label": null,
+        "criterion": "The solution's implementation adheres to the stated requirements without unnecessary complexity.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B implements the core requirements in a straightforward manner without unnecessary complexity. Solution A, while functional, introduces additional layers (like classes and more detailed keyboard layouts) that may be considered over-engineered for the given task.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "efficiency"
+      },
+      {
+        "criterion_id": "t22",
+        "label": null,
+        "criterion": "The solution handles newline characters (`\n`) correctly by updating the display to show multi-line text.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B explicitly handles the `RETURN` key by appending a newline character (`\\n`) to `typed_text`, indicating support for multi-line text. Solution A does not appear to handle newline characters at all, as there is no mention of `pygame.K_RETURN` or similar logic. Thus, Solution B is better equipped to display multi-line text.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "correctness"
+      }
+    ],
+    "psf_metadata": {
+      "n_iterations": 2,
+      "n_initial_criteria": 20,
+      "n_final_criteria": 3,
+      "n_ties_decomposed": 5,
+      "n_ties_remaining": 0,
+      "n_sub_criteria_generated": 10,
+      "n_sub_criteria_accepted": 8,
+      "n_rejected_redundancy": 2,
+      "n_rejected_conflicting": 0,
+      "consecutive_rejections_at_termination": 0,
+      "tie_rate_initial": 0.25,
+      "tie_rate_final": 0.0,
+      "n_position_swap_consistent": 3,
+      "n_position_swap_filtered": 20
+    },
+    "narrative": "The monolithic judge picks **A**, disagreeing with the human label (**B**). CriterAlign decomposes the task into 20 atomic pairwise criteria; SCF (swap-consistency filtering) discards 20 order-sensitive ones, leaving 3 stable criterion-level verdicts. Combined with HPAG at the final-judge stage, the synthesis flips back to the human label.",
+    "id": "case_02",
+    "folder": "assets/examples/case_02",
+    "session_id": "5a84b445db524d8ca5a1faf0847eca3b"
+  },
+  {
+    "instruction": "Could you use React state to create a poll where users vote and see results update instantly (without a server)?",
+    "category": "web_development",
+    "model_A": "llama-3.3-70b-instruct-bf16-hyperbolic",
+    "model_B": "o1-2024-12-17",
+    "human_vote": "vote_model_B",
+    "monolithic_vote": "vote_model_A",
+    "criteralign_vote": "vote_model_B",
+    "code_A_path": "code_A.tsx",
+    "code_B_path": "code_B.tsx",
+    "code_A_lang": "tsx",
+    "code_B_lang": "tsx",
+    "has_screenshot_A": true,
+    "has_screenshot_B": true,
+    "has_exec_A": false,
+    "has_exec_B": false,
+    "mono_rationale": "Both solutions implement a poll system that allows users to vote and see instant updates without requiring a server, which aligns with the user's request. However, Solution A is more comprehensive in its approach. It uses React state effectively to manage both the poll options and the selected option, ensuring that the voting process is seamless. The inclusion of CSS transitions for updating results provides a smooth visual experience, enhancing the user interface. Additionally, Solution A calculates and displays percentages dynamically, which is a useful feature for understanding the distribution of votes. In contrast, while Solution B also fulfills the core requirements, it lacks the dynamic percentage display and the visual transition effects seen in Solution A. Furthermore, Solution A's use of `CSSTransition` adds a polished touch to the user experience, making it more engaging. Therefore, Solution A is clearly better due to its additional features and superior user experience.",
+    "criteralign_rationale": "Solution B is clearly better overall due to several decisive factors. First, it correctly implements the requested functionality by using radio buttons for option selection, which ensures that only one option can be selected at a time, satisfying the requirement for single-selection enforcement. Additionally, Solution B includes a visual indicator (progress bars) to show vote distribution, enhancing the user experience compared to Solution A, which relies solely on text-based percentages. Solution B also maintains consistent spacing and alignment throughout the UI, contributing to a more polished and professional appearance. Furthermore, Solution B adheres to accessibility standards by using `<label>` elements for radio buttons, improving usability for users with disabilities. It also displays the total number of votes prominently and updates it dynamically, which is a significant advantage over Solution A, which does not display the total votes at all. Although Solution A includes animations for transitions and provides implicit feedback for invalid actions, these features do not compensate for the stronger implementation of core requirements and UI/UX improvements in Solution B. Overall, Solution B's adherence to key requirements, better visual quality, and enhanced user experience make it the preferred choice.",
+    "criteria_final": [
+      {
+        "id": "c5",
+        "criterion": "The solution uses radio buttons for option selection, ensuring only one option can be selected at a time.",
+        "rationale": "Radio buttons provide a clear UX for single-choice selection, aligning with typical poll behavior.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c7",
+        "criterion": "The solution includes a visual indicator (e.g., progress bar or animation) to show vote distribution.",
+        "rationale": "A visual representation of results makes the poll more engaging and informative.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c8",
+        "criterion": "The solution maintains consistent spacing and alignment throughout the UI.",
+        "rationale": "Consistent layout contributes to a polished and professional appearance.",
+        "evidence_basis": [
+          "instruction",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c13",
+        "criterion": "The solution includes animations or transitions to enhance the user experience.",
+        "rationale": "Animations can make the interaction feel smoother and more engaging.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c16",
+        "criterion": "The solution adheres to accessibility standards, such as proper labeling for form controls.",
+        "rationale": "Accessibility ensures the poll is usable by a wider audience.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c17",
+        "criterion": "The solution includes error messages or feedback for invalid actions (e.g., attempting to vote without selecting an option).",
+        "rationale": "Proper feedback improves the user experience and reduces frustration.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t28",
+        "criterion": "The solution ensures that the UI reflects the reset of the selected option by visually deselecting the previously chosen option.",
+        "rationale": "This sub-criterion evaluates whether the UI updates synchronously with the state reset, affecting user experience.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t29",
+        "criterion": "The solution displays the total number of votes in a prominent location, ensuring it is easily visible to users.",
+        "rationale": "This sub-criterion evaluates the placement and prominence of the total votes counter, which could affect usability.",
+        "evidence_basis": [
+          "code",
+          "artifact_screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t30",
+        "criterion": "The solution updates the total number of votes dynamically as votes are cast, without requiring a page refresh.",
+        "rationale": "This sub-criterion checks whether the total votes are updated in real-time, which could differ in implementation.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t31",
+        "criterion": "The solution ensures that the percentage display shows 'N/A' or a similar placeholder when all options have zero votes, rather than displaying '0%' or an error.",
+        "rationale": "This sub-criterion evaluates how gracefully the solutions handle the zero-vote scenario in terms of percentage display.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t39",
+        "criterion": "The solution ensures that the poll title is prominently displayed at the top of the UI, making it easily noticeable.",
+        "rationale": "This sub-criterion evaluates the placement and styling of the poll title, which could impact user experience.",
+        "evidence_basis": [
+          "code",
+          "artifact_screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t40",
+        "criterion": "The solution ensures that the poll title is dynamically updated if the poll topic changes, reflecting real-time changes.",
+        "rationale": "This sub-criterion checks whether the solutions support dynamic updates to the poll title, which could differ in implementation.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t54",
+        "criterion": "The solution provides a mechanism to reorder poll options if needed, ensuring flexibility in managing the list while preserving the original order by default.",
+        "rationale": "This sub-criterion evaluates whether the solution supports reordering options, which could reveal differences in implementation complexity and flexibility.",
+        "evidence_basis": [
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      }
+    ],
+    "criterion_judgments_final": [
+      {
+        "criterion_id": "c5",
+        "label": null,
+        "criterion": "The solution uses radio buttons for option selection, ensuring only one option can be selected at a time.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses radio buttons (`<input type='radio'>`) for option selection, which inherently ensures that only one option can be selected at a time. Solution A uses clickable `<li>` elements without radio buttons, which does not enforce single selection. Therefore, Solution B better satisfies this criterion.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c7",
+        "label": null,
+        "criterion": "The solution includes a visual indicator (e.g., progress bar or animation) to show vote distribution.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes a progress bar to visually indicate the vote distribution for each option. Solution A does not include any such visual indicator, relying solely on text-based percentages. Therefore, Solution B better satisfies this criterion.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "c8",
+        "label": null,
+        "criterion": "The solution maintains consistent spacing and alignment throughout the UI.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses `className=\"space-y-2\"` and other spacing utilities to maintain consistent spacing and alignment throughout the UI. Solution A does not use such utilities consistently, leading to less uniform spacing. Therefore, Solution B better satisfies this criterion.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "c13",
+        "label": null,
+        "criterion": "The solution includes animations or transitions to enhance the user experience.",
+        "judgment": "A",
+        "confidence": "high",
+        "rationale": "Solution A includes animations using `react-transition-group` and `CSSTransition`, providing smooth transitions for the poll results. Solution B does not include any animations. Therefore, Solution A better satisfies this criterion.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "c16",
+        "label": null,
+        "criterion": "The solution adheres to accessibility standards, such as proper labeling for form controls.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses `<label>` elements for radio buttons, which improves accessibility by associating the label with the input. Solution A does not use labels for its clickable `<li>` elements, making it less accessible. Therefore, Solution B better satisfies this criterion.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c17",
+        "label": null,
+        "criterion": "The solution includes error messages or feedback for invalid actions (e.g., attempting to vote without selecting an option).",
+        "judgment": "A",
+        "confidence": "high",
+        "rationale": "Solution A provides implicit feedback by disabling the 'Vote' button when no option is selected, which is a clear signal to the user. Solution B does not provide any visible feedback for invalid actions, relying solely on function logic. Therefore, Solution A better satisfies this criterion.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "t28",
+        "label": null,
+        "criterion": "The solution ensures that the UI reflects the reset of the selected option by visually deselecting the previously chosen option.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses radio buttons (`<input type='radio'>`) to ensure that the UI visually deselects the previously chosen option when the state is reset. Solution A uses a simple list with `onClick` handlers, which does not inherently provide visual feedback for deselection. This makes Solution B more user-friendly in terms of visual feedback.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "t29",
+        "label": null,
+        "criterion": "The solution displays the total number of votes in a prominent location, ensuring it is easily visible to users.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B displays the total number of votes in a prominent location (`<p>` tag) below the results section. Solution A does not display the total votes at all, making it less user-friendly. This makes Solution B superior in terms of usability and information visibility.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "t30",
+        "label": null,
+        "criterion": "The solution updates the total number of votes dynamically as votes are cast, without requiring a page refresh.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B dynamically updates the total number of votes as votes are cast, as evidenced by the `<p>` tag showing the total votes. Solution A does not display the total votes, so it cannot update them dynamically. This makes Solution B more dynamic and user-friendly.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "t31",
+        "label": null,
+        "criterion": "The solution ensures that the percentage display shows 'N/A' or a similar placeholder when all options have zero votes, rather than displaying '0%' or an error.",
+        "judgment": "A",
+        "confidence": "high",
+        "rationale": "Solution A displays '0%' when all options have zero votes, which is acceptable. Solution B displays '0%' as well, but neither solution explicitly shows 'N/A'. However, Solution A's approach is slightly more conventional and avoids potential confusion. Both solutions are comparable, but Solution A is marginally better here.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "t39",
+        "label": null,
+        "criterion": "The solution ensures that the poll title is prominently displayed at the top of the UI, making it easily noticeable.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B prominently displays the poll title (`Animated Quick Poll`) at the top of the UI, using a larger font size (`<h1>`). Solution A uses a smaller font size (`<h2>`), making the title less noticeable. This makes Solution B more effective in terms of visual prominence.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "t40",
+        "label": null,
+        "criterion": "The solution ensures that the poll title is dynamically updated if the poll topic changes, reflecting real-time changes.",
+        "judgment": "insufficient_evidence",
+        "confidence": "low",
+        "rationale": "Neither solution explicitly demonstrates dynamic updates to the poll title. While both solutions use state management, there is no evidence in the code or screenshots to suggest that the poll title is dynamically updated. Without further information, it is impossible to determine which solution handles this better.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "t54",
+        "label": null,
+        "criterion": "The solution provides a mechanism to reorder poll options if needed, ensuring flexibility in managing the list while preserving the original order by default.",
+        "judgment": "insufficient_evidence",
+        "confidence": "low",
+        "rationale": "Neither solution explicitly demonstrates a mechanism for reordering poll options. While both solutions store poll options in arrays, there is no visible code or functionality that allows for reordering. Without additional evidence, we cannot determine which solution, if either, supports this feature.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "OTHERS"
+      }
+    ],
+    "psf_metadata": {
+      "n_iterations": 3,
+      "n_initial_criteria": 20,
+      "n_final_criteria": 13,
+      "n_ties_decomposed": 15,
+      "n_ties_remaining": 0,
+      "n_sub_criteria_generated": 42,
+      "n_sub_criteria_accepted": 27,
+      "n_rejected_redundancy": 15,
+      "n_rejected_conflicting": 0,
+      "consecutive_rejections_at_termination": 0,
+      "tie_rate_initial": 0.5,
+      "tie_rate_final": 0.0,
+      "n_position_swap_consistent": 13,
+      "n_position_swap_filtered": 19
+    },
+    "narrative": "The monolithic judge picks **A**, disagreeing with the human label (**B**). CriterAlign decomposes the task into 20 atomic pairwise criteria; SCF (swap-consistency filtering) discards 19 order-sensitive ones, leaving 13 stable criterion-level verdicts. Combined with HPAG at the final-judge stage, the synthesis flips back to the human label.",
+    "id": "case_03",
+    "folder": "assets/examples/case_03",
+    "session_id": "973644e30b0e4600ab6c3a0d426add52"
+  },
+  {
+    "instruction": "Write a Streamlit app that processes a CSV of product inventory. Add: (1) Metrics like low-stock alerts and total stock value. (2) Bar charts showing stock levels by category. (3) An editable table interface for correcting quantities or prices. (4) Downloadable reports of the updated inventory.\nadd an optional dumy data there for testing",
+    "category": "scientific_computing",
+    "model_A": "llama-3.3-70b-instruct-bf16-hyperbolic",
+    "model_B": "gpt-4o-2024-11-20",
+    "human_vote": "vote_model_B",
+    "monolithic_vote": "vote_model_A",
+    "criteralign_vote": "vote_model_B",
+    "code_A_path": "code_A.py",
+    "code_B_path": "code_B.py",
+    "code_A_lang": "py",
+    "code_B_lang": "py",
+    "has_screenshot_A": true,
+    "has_screenshot_B": true,
+    "has_exec_A": false,
+    "has_exec_B": false,
+    "mono_rationale": "Both solutions implement the core requirements of processing a CSV file, displaying metrics, creating bar charts, providing an editable table interface, and offering downloadable reports. However, Solution A demonstrates a more comprehensive and polished implementation. It includes a clear separation of concerns through well-defined functions for loading data, calculating metrics, and creating visualizations. The UI is structured logically, with distinct sections for data display, metrics, charts, and editing. Additionally, Solution A provides a seamless experience with its expandable rows for editing individual products, which enhances usability and maintainability. In contrast, while Solution B offers similar functionality, it lacks some refinements such as the use of Streamlit's built-in `data_editor` for a more intuitive editing experience and does not include as detailed a breakdown of metrics presentation. Furthermore, Solution A's approach to handling dummy data and session state management appears more robust, contributing to a smoother overall user experience. Therefore, Solution A is the clearer winner due to its superior implementation of the requested features with enhanced usability and maintainability.",
+    "criteralign_rationale": "Solution B is clearly better overall due to several decisive factors. First, it fulfills the user's request more comprehensively by offering a more interactive and user-friendly experience. Specifically, Solution B includes a configurable threshold for low-stock alerts via a slider, allowing users to dynamically adjust the threshold and see immediate updates, whereas Solution A uses a fixed threshold. Additionally, Solution B employs Streamlit's `st.data_editor` for a more polished and intuitive editable table interface, contrasting with Solution A's custom implementation using expanders and individual number inputs, which is less user-friendly. Furthermore, Solution B ensures that the total stock value is recalculated dynamically whenever the user modifies quantities or prices, leveraging Streamlit's built-in capabilities for interactivity, while Solution A lacks this dynamic recalculation feature. Solution B also handles the download functionality more robustly by disabling the download button when no data is available, and it ensures that the downloaded CSV file includes all columns, including any dynamically added ones. Lastly, Solution B provides clearer indications when dummy data is being used and includes useful comments for explainability, which Solution A lacks. Although both solutions meet the basic requirements, Solution B's superior interactivity, usability, and adherence to best practices make it the preferred choice.",
+    "criteria_final": [
+      {
+        "id": "c4",
+        "criterion": "The solution calculates and displays low-stock alerts based on a configurable threshold.",
+        "rationale": "Low-stock alerts are a key feature, and the threshold should be adjustable to meet different business needs.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c7",
+        "criterion": "The solution includes an editable table interface for modifying quantities and prices.",
+        "rationale": "An interactive table is necessary for allowing users to update inventory details.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c14",
+        "criterion": "The solution allows users to dynamically adjust the low-stock alert threshold and reflects changes immediately.",
+        "rationale": "Dynamic adjustment of thresholds enhances flexibility and user control.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c16",
+        "criterion": "The solution includes a clear indication when the dummy data is being used instead of uploaded data.",
+        "rationale": "Users should know whether they are working with real or test data.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t22",
+        "criterion": "The solution ensures that the total stock value is recalculated dynamically whenever the user modifies the quantity or price in the editable table.",
+        "rationale": "The parent criterion assessed static correctness, but this sub-criterion evaluates whether the total stock value is updated in real-time, which could vary between the solutions.",
+        "evidence_basis": [
+          "code",
+          "artifact_screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t23",
+        "criterion": "The solution includes a confirmation message or visual cue indicating that the CSV file has been successfully downloaded.",
+        "rationale": "The parent criterion assessed basic functionality, but this sub-criterion evaluates whether the user receives feedback upon successful download, which could differ between the solutions.",
+        "evidence_basis": [
+          "code",
+          "artifact_screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t24",
+        "criterion": "The solution ensures that the download button is disabled or appropriately labeled when no data is available to download.",
+        "rationale": "The parent criterion assessed basic functionality, but this sub-criterion evaluates whether the download feature is conditionally enabled, which could vary between the solutions.",
+        "evidence_basis": [
+          "code",
+          "artifact_screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t25",
+        "criterion": "The solution ensures that the downloaded CSV file includes all columns present in the editable table, including any newly added or renamed columns.",
+        "rationale": "The parent criterion assessed basic functionality, but this sub-criterion evaluates whether the structure of the downloaded file matches the editable table, which could differ between the solutions.",
+        "evidence_basis": [
+          "code",
+          "artifact_screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t27",
+        "criterion": "The solution includes comments explaining the purpose and logic behind the implementation of the low-stock alert calculation.",
+        "rationale": "The parent criterion assessed general documentation, but this sub-criterion focuses on a specific function where the solutions may differ in detail.",
+        "evidence_basis": [
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t28",
+        "criterion": "The solution provides inline comments for any custom or non-obvious data transformations applied before generating the bar chart.",
+        "rationale": "The parent criterion assessed general documentation, but this sub-criterion evaluates whether complex data processing steps are explained, which could vary between the solutions.",
+        "evidence_basis": [
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      }
+    ],
+    "criterion_judgments_final": [
+      {
+        "criterion_id": "c4",
+        "label": null,
+        "criterion": "The solution calculates and displays low-stock alerts based on a configurable threshold.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B implements a slider for setting a configurable threshold for low-stock alerts, which is a more user-friendly and dynamic approach. Solution A uses a fixed threshold and does not provide a way for users to adjust it interactively.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "OTHERS"
+      },
+      {
+        "criterion_id": "c7",
+        "label": null,
+        "criterion": "The solution includes an editable table interface for modifying quantities and prices.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses Streamlit's `st.data_editor`, which provides a more polished and interactive table interface for editing quantities and prices. Solution A uses a custom implementation with expanders and number inputs, which is less intuitive and harder to navigate compared to B's approach.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "c14",
+        "label": null,
+        "criterion": "The solution allows users to dynamically adjust the low-stock alert threshold and reflects changes immediately.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses a slider for dynamically adjusting the low-stock alert threshold, and the metrics section reflects these changes in real-time. Solution A does not provide a dynamic adjustment mechanism for the threshold.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "OTHERS"
+      },
+      {
+        "criterion_id": "c16",
+        "label": null,
+        "criterion": "The solution includes a clear indication when the dummy data is being used instead of uploaded data.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B explicitly shows a checkbox labeled 'Use Dummy Data' and provides feedback ('Using dummy data') when this option is selected. Solution A does not have a clear indicator for when dummy data is being used.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "t22",
+        "label": null,
+        "criterion": "The solution ensures that the total stock value is recalculated dynamically whenever the user modifies the quantity or price in the editable table.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses Streamlit's `st.data_editor`, which inherently supports dynamic updates. The `calculate_total_stock_value` function is called after the user interacts with the editable table, ensuring the total stock value is recalculated dynamically. On the other hand, Solution A uses a loop to create individual widgets for each row, which does not automatically trigger recalculation of metrics upon edits. While Solution A attempts to store the dataframe in session state, it lacks explicit logic to ensure dynamic recalculation of metrics after edits.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "t23",
+        "label": null,
+        "criterion": "The solution includes a confirmation message or visual cue indicating that the CSV file has been successfully downloaded.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B does not include any explicit confirmation message or visual cue to indicate successful download. However, Solution A also lacks such a confirmation mechanism. Since neither solution provides a confirmation, this criterion is effectively tied due to the absence of any indication of success in either case.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "t24",
+        "label": null,
+        "criterion": "The solution ensures that the download button is disabled or appropriately labeled when no data is available to download.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B disables the download button when no data is available by checking if `inventory_data` is `None`. This is evident in the conditional logic surrounding the download button. In contrast, Solution A does not appear to disable the download button under any circumstances, even when no data is available. Therefore, Solution B better satisfies this criterion by ensuring the button is appropriately managed.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "t25",
+        "label": null,
+        "criterion": "The solution ensures that the downloaded CSV file includes all columns present in the editable table, including any newly added or renamed columns.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses `inventory_data.to_csv(buffer, index=False)` to export the entire dataframe, which includes all columns present in the editable table. Solution A, however, uses `convert_df(edited_df)` to convert the dataframe to CSV, but there is no explicit evidence that it accounts for dynamically added or renamed columns. Thus, Solution B is more robust in handling column changes during editing.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "t27",
+        "label": null,
+        "criterion": "The solution includes comments explaining the purpose and logic behind the implementation of the low-stock alert calculation.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes a comment (`# Function to calculate low-stock alerts`) directly above the `calculate_low_stock` function, explaining its purpose. Solution A does not provide any comments specifically explaining the logic behind the low-stock alert calculation, making Solution B more explainable in this regard.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "explainability"
+      },
+      {
+        "criterion_id": "t28",
+        "label": null,
+        "criterion": "The solution provides inline comments for any custom or non-obvious data transformations applied before generating the bar chart.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes a comment (`# Function to create a bar chart of stock levels by category`) above the `plot_stock_levels` function, which outlines the purpose of the transformation. Solution A does not provide any comments explaining the logic or transformations applied before generating the bar chart, making Solution B more explainable in this regard.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "explainability"
+      }
+    ],
+    "psf_metadata": {
+      "n_iterations": 2,
+      "n_initial_criteria": 20,
+      "n_final_criteria": 10,
+      "n_ties_decomposed": 4,
+      "n_ties_remaining": 0,
+      "n_sub_criteria_generated": 10,
+      "n_sub_criteria_accepted": 8,
+      "n_rejected_redundancy": 2,
+      "n_rejected_conflicting": 0,
+      "consecutive_rejections_at_termination": 2,
+      "tie_rate_initial": 0.2,
+      "tie_rate_final": 0.0,
+      "n_position_swap_consistent": 10,
+      "n_position_swap_filtered": 14
+    },
+    "narrative": "The monolithic judge picks **A**, disagreeing with the human label (**B**). CriterAlign decomposes the task into 20 atomic pairwise criteria; SCF (swap-consistency filtering) discards 14 order-sensitive ones, leaving 10 stable criterion-level verdicts. Combined with HPAG at the final-judge stage, the synthesis flips back to the human label.",
+    "id": "case_04",
+    "folder": "assets/examples/case_04",
+    "session_id": "500e10c6df5044f2935c1bcbf2038030"
+  },
+  {
+    "instruction": "Make Autonomous Traffic Simulation (Python + Pygame) \u2013 Simulate a grid of roads with AI-controlled cars following traffic rules. Cars should stop at red lights and avoid collisions.",
+    "category": "game_development",
+    "model_A": "qwen2.5-coder-32b-instruct",
+    "model_B": "gemini-2.0-pro-exp-02-05",
+    "human_vote": "vote_model_B",
+    "monolithic_vote": "vote_model_A",
+    "criteralign_vote": "vote_model_B",
+    "code_A_path": "code_A.py",
+    "code_B_path": "code_B.py",
+    "code_A_lang": "py",
+    "code_B_lang": "py",
+    "has_screenshot_A": true,
+    "has_screenshot_B": true,
+    "has_exec_A": true,
+    "has_exec_B": true,
+    "mono_rationale": "Both solutions attempt to simulate autonomous traffic with AI-controlled cars that follow traffic rules, including stopping at red lights and avoiding collisions. However, Solution A demonstrates a more accurate and complete implementation of the requested features compared to Solution B. In Solution A, the traffic lights are positioned at intersections, and the logic for stopping cars at red lights is correctly implemented by checking the car's position relative to the traffic light's state. Additionally, the collision detection in Solution A is robust, as it checks for overlaps between cars' bounding rectangles, ensuring that cars do not pass through each other. The visual representation in Solution A also clearly shows distinct roads and traffic lights, making it easier to understand the simulation dynamics. On the other hand, Solution B has some issues: the traffic lights are placed at every intersection, which is unnecessary and can lead to confusion, and the collision detection logic appears overly simplistic, potentially allowing cars to overlap. Furthermore, the grid-based approach in Solution B, while visually organized, does not fully capture the fluid movement of cars as seen in real-world traffic simulations. Overall, Solution A provides a more realistic and accurate simulation that adheres closely to the user's request, making it the clear winner.",
+    "criteralign_rationale": "Solution B is clearly superior overall due to its stronger adherence to the user's requirements and better implementation of key functionalities. First, Solution B implements a grid-based approach with clear lane markings, which is more aligned with the user's request for a 'grid of roads' compared to Solution A's less structured road representation. Second, Solution B ensures cars wrap around the screen when reaching edges, maintaining continuous movement, whereas Solution A lacks this feature, causing cars to stop at the boundaries. Third, Solution B starts with a higher number of cars (30), providing a more dynamic traffic simulation compared to Solution A's fewer cars. Additionally, Solution B avoids hardcoding values that could vary, such as grid size and car count, making it more flexible and maintainable. While both solutions handle traffic lights and collisions adequately, Solution B's grid-based approach simplifies these processes, contributing to its overall superiority. Although both solutions have similar UI/UX elements and naming conventions, these factors do not outweigh the functional advantages of Solution B. Therefore, Solution B is the preferred choice.",
+    "criteria_final": [
+      {
+        "id": "c5",
+        "criterion": "The solution implements a grid of roads with clear lane markings.",
+        "rationale": "The task specifies a grid of roads, so the visual layout must reflect this structure.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c7",
+        "criterion": "Cars wrap around the screen when reaching the edges, maintaining continuous movement.",
+        "rationale": "Wrapping ensures a seamless simulation without artificial boundaries.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c8",
+        "criterion": "The number of cars in the simulation is sufficient to demonstrate traffic dynamics.",
+        "rationale": "Too few cars might not showcase realistic traffic behavior, while too many could cause clutter.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c10",
+        "criterion": "The solution avoids hardcoding values that could easily vary (e.g., grid size, car count).",
+        "rationale": "Flexibility in parameters makes the simulation adaptable to different scenarios.",
+        "evidence_basis": [
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c16",
+        "criterion": "The solution uses a grid-based approach for efficient collision detection and traffic management.",
+        "rationale": "Grid-based systems simplify spatial reasoning and improve performance.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t25",
+        "criterion": "The solution uses descriptive variable names for core components (e.g., `Car`, `Road`, `TrafficLight`).",
+        "rationale": "This sub-criterion focuses on the clarity of names for major classes and objects, which impacts readability.",
+        "evidence_basis": [
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t26",
+        "criterion": "The solution avoids ambiguous abbreviations or overly long names for constants (e.g., `SCREEN_WIDTH` vs. `W` or `WINDOW_WIDTH`).",
+        "rationale": "This sub-criterion ensures that constant names are both concise and meaningful, balancing brevity and clarity.",
+        "evidence_basis": [
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t33",
+        "criterion": "The solution initializes Pygame fonts (if used) explicitly before rendering any text on the screen.",
+        "rationale": "This sub-criterion checks for explicit font initialization, which might differ between the solutions despite both initializing Pygame modules.",
+        "evidence_basis": [
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "t34",
+        "criterion": "The solution ensures that all Pygame resources (e.g., images, sounds) are loaded successfully before entering the main loop.",
+        "rationale": "This sub-criterion focuses on resource loading, which could vary in implementation details between the solutions.",
+        "evidence_basis": [
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      }
+    ],
+    "criterion_judgments_final": [
+      {
+        "criterion_id": "c5",
+        "label": null,
+        "criterion": "The solution implements a grid of roads with clear lane markings.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses a grid-based approach with clear lane markings (gray squares representing roads), making the road structure very explicit and visually distinct. Solution A uses solid gray rectangles for roads, which are less granular and do not provide the same level of grid clarity.",
+        "evidence_basis": [
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "c7",
+        "label": null,
+        "criterion": "Cars wrap around the screen when reaching the edges, maintaining continuous movement.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B explicitly handles car wrapping using modulo operations (`x %= WIDTH` and `y %= HEIGHT`), ensuring seamless movement across screen edges. Solution A does not implement wrapping, as cars simply stop at the edges, breaking continuity.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c8",
+        "label": null,
+        "criterion": "The number of cars in the simulation is sufficient to demonstrate traffic dynamics.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B starts with 30 cars (`NUM_CARS = 30`), providing a denser traffic environment compared to Solution A, which starts with fewer cars (approximately 40 total, distributed across four directions). The higher car count in Solution B better demonstrates traffic dynamics.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "OTHERS"
+      },
+      {
+        "criterion_id": "c10",
+        "label": null,
+        "criterion": "The solution avoids hardcoding values that could easily vary (e.g., grid size, car count).",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B defines constants like `GRID_SIZE`, `CELL_SIZE`, and `NUM_CARS` at the top, allowing easy modification of these parameters. Solution A also uses constants but hardcodes some values within methods (e.g., `SCREEN_WIDTH`, `SCREEN_HEIGHT`), making them less flexible for adjustment.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "maintainability"
+      },
+      {
+        "criterion_id": "c16",
+        "label": null,
+        "criterion": "The solution uses a grid-based approach for efficient collision detection and traffic management.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B explicitly uses a grid-based approach (`GRID_SIZE`, `CELL_SIZE`) for managing roads and traffic lights, which simplifies collision detection and traffic management. Solution A uses a more ad-hoc approach without a clear grid structure.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "efficiency"
+      },
+      {
+        "criterion_id": "t25",
+        "label": null,
+        "criterion": "The solution uses descriptive variable names for core components (e.g., `Car`, `Road`, `TrafficLight`).",
+        "judgment": "tie",
+        "confidence": "high",
+        "rationale": "Both solutions use descriptive names for core components like `Car`, `Road`, and `TrafficLight`. There are no significant differences in naming conventions between the two.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "maintainability"
+      },
+      {
+        "criterion_id": "t26",
+        "label": null,
+        "criterion": "The solution avoids ambiguous abbreviations or overly long names for constants (e.g., `SCREEN_WIDTH` vs. `W` or `WINDOW_WIDTH`).",
+        "judgment": "tie",
+        "confidence": "high",
+        "rationale": "Both solutions use clear and concise names for constants, avoiding abbreviations or overly long names. For example, `SCREEN_WIDTH` and `FPS` are used consistently in both solutions.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "maintainability"
+      },
+      {
+        "criterion_id": "t33",
+        "label": null,
+        "criterion": "The solution initializes Pygame fonts (if used) explicitly before rendering any text on the screen.",
+        "judgment": "tie",
+        "confidence": "high",
+        "rationale": "Neither Solution A nor Solution B uses Pygame fonts in their code. Since no fonts are initialized or rendered in either solution, both satisfy this criterion equally.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "t34",
+        "label": null,
+        "criterion": "The solution ensures that all Pygame resources (e.g., images, sounds) are loaded successfully before entering the main loop.",
+        "judgment": "tie",
+        "confidence": "high",
+        "rationale": "Both Solution A and Solution B do not load any external resources like images or sounds. They rely solely on basic drawing functions and do not require preloading resources. Therefore, neither solution violates this criterion, and they are equally compliant.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "correctness"
+      }
+    ],
+    "psf_metadata": {
+      "n_iterations": 3,
+      "n_initial_criteria": 20,
+      "n_final_criteria": 9,
+      "n_ties_decomposed": 8,
+      "n_ties_remaining": 4,
+      "n_sub_criteria_generated": 40,
+      "n_sub_criteria_accepted": 16,
+      "n_rejected_redundancy": 24,
+      "n_rejected_conflicting": 0,
+      "consecutive_rejections_at_termination": 14,
+      "tie_rate_initial": 0.3,
+      "tie_rate_final": 0.4444444444444444,
+      "n_position_swap_consistent": 9,
+      "n_position_swap_filtered": 19
+    },
+    "narrative": "The monolithic judge picks **A**, disagreeing with the human label (**B**). CriterAlign decomposes the task into 20 atomic pairwise criteria; SCF (swap-consistency filtering) discards 19 order-sensitive ones, leaving 9 stable criterion-level verdicts. Combined with HPAG at the final-judge stage, the synthesis flips back to the human label.",
+    "id": "case_05",
+    "folder": "assets/examples/case_05",
+    "session_id": "c5c33e4e65d043d596e0ef2a735d371c"
+  },
+  {
+    "instruction": "Create a flowchart in Markdown using Mermaid.js to visualize a user login process. The flowchart should include:\n    Start and end points.\n    Decision points for checking username and password.\n    Paths for successful login, incorrect password, and invalid username.",
+    "category": "diagram_creation",
+    "model_A": "llama-3.3-70b-instruct-bf16-hyperbolic",
+    "model_B": "claude-3-5-haiku-20241022",
+    "human_vote": "vote_model_B",
+    "monolithic_vote": "vote_model_A",
+    "criteralign_vote": "vote_model_B",
+    "code_A_path": "code_A.txt",
+    "code_B_path": "code_B.txt",
+    "code_A_lang": "txt",
+    "code_B_lang": "txt",
+    "has_screenshot_A": true,
+    "has_screenshot_B": true,
+    "has_exec_A": false,
+    "has_exec_B": false,
+    "mono_rationale": "Solution A is clearly better as it directly and accurately implements the requested features specified in the instruction. The flowchart includes start and end points, decision points for checking the username and password, paths for successful login, incorrect password, and invalid username, all of which align perfectly with the user's requirements. The structure is straightforward, easy to follow, and adheres closely to the minimalistic nature of the request. In contrast, Solution B introduces additional complexity by incorporating password recovery options (such as email, SMS, and security questions), which were not part of the original request. While these features may be useful in a real-world scenario, they exceed the scope of the task and add unnecessary layers that complicate the flowchart. Additionally, Solution B's inclusion of these extra steps makes it less focused on the core requirement of visualizing a basic login process. Therefore, Solution A is more precise and aligned with the user's request, making it the superior choice.",
+    "criteralign_rationale": "Solution B is clearly better overall due to its comprehensive inclusion of all required elements and additional practical features that enhance usability. It satisfies the primary requirement of having a start point, end point, decision points for username and password, and paths for successful login, incorrect password, and invalid username. Moreover, Solution B goes beyond the minimal spec by incorporating a detailed 'Forgot Password' recovery path with multiple methods (email, phone, security questions), which aligns well with common user expectations. This added functionality is not only helpful but also does not detract from the core process. Additionally, Solution B uses distinct visual cues, such as color coding and node styles, to differentiate between various states, enhancing readability and comprehension. Although Solution A is simpler and avoids unnecessary complexity, its lack of detailed recovery paths and visual differentiation makes it less robust and user-friendly compared to Solution B. The extra effort in Solution B to include comprehensive recovery options and enhanced visual styling significantly outweighs the slight advantage of simplicity in Solution A. Therefore, Solution B is the preferred choice for its completeness, practicality, and visual clarity.",
+    "criteria_final": [
+      {
+        "id": "c2",
+        "criterion": "The solution includes all required elements: start point, end point, decision points for username and password, paths for successful login, incorrect password, and invalid username.",
+        "rationale": "The task explicitly requires these elements, and their presence ensures the flowchart fulfills the user's request.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c8",
+        "criterion": "The solution incorporates a 'Forgot Password' option with recovery methods (e.g., email, phone, security questions).",
+        "rationale": "Including password recovery options enhances the completeness and practicality of the flowchart.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c9",
+        "criterion": "The solution distinguishes between different states or outcomes (e.g., successful login, incorrect password, invalid username) using distinct visual cues (e.g., color coding, node styles).",
+        "rationale": "Visual differentiation helps users quickly identify key states and improves the flowchart's utility.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c10",
+        "criterion": "The solution avoids unnecessary complexity or extraneous details that do not contribute to the core user login process.",
+        "rationale": "Extraneous details can detract from the flowchart's clarity and focus.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c15",
+        "criterion": "The solution includes a 'Forgot Password' recovery path that aligns with common user expectations for login processes.",
+        "rationale": "Incorporating realistic recovery options makes the flowchart more practical and user-aligned.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c17",
+        "criterion": "The solution includes a clear and concise title or label for the flowchart.",
+        "rationale": "A descriptive title helps users quickly understand the purpose of the flowchart.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c19",
+        "criterion": "The solution uses appropriate styling (e.g., colors, fonts) to enhance visual appeal without distracting from the content.",
+        "rationale": "Styling can improve the flowchart's professionalism and readability, but it should not overshadow the core content.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      }
+    ],
+    "criterion_judgments_final": [
+      {
+        "criterion_id": "c2",
+        "label": null,
+        "criterion": "The solution includes all required elements: start point, end point, decision points for username and password, paths for successful login, incorrect password, and invalid username.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes all required elements explicitly and comprehensively, including additional paths like 'Forgot Password' recovery options. Solution A also includes the basic required elements but lacks the detailed recovery paths included in Solution B. Therefore, Solution B is more complete in terms of covering all specified requirements.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "OTHERS"
+      },
+      {
+        "criterion_id": "c8",
+        "label": null,
+        "criterion": "The solution incorporates a 'Forgot Password' option with recovery methods (e.g., email, phone, security questions).",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes a detailed 'Forgot Password' recovery path with multiple methods (email, phone, security questions), providing a comprehensive approach. Solution A mentions 'Forgot Password' but does not elaborate on recovery methods. Solution B is more thorough in this regard.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "OTHERS"
+      },
+      {
+        "criterion_id": "c9",
+        "label": null,
+        "criterion": "The solution distinguishes between different states or outcomes (e.g., successful login, incorrect password, invalid username) using distinct visual cues (e.g., color coding, node styles).",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses distinct visual cues, such as color coding and node styles, to differentiate between states like successful login, incorrect password, and invalid username. Solution A uses a more uniform style, lacking distinct visual cues to distinguish between states. Solution B's use of styling enhances differentiation.",
+        "evidence_basis": [
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "c10",
+        "label": null,
+        "criterion": "The solution avoids unnecessary complexity or extraneous details that do not contribute to the core user login process.",
+        "judgment": "A",
+        "confidence": "high",
+        "rationale": "Solution A focuses on the core user login process without introducing extraneous details. Solution B, while comprehensive, adds significant complexity with multiple recovery paths and methods, which may not be essential for the core process. Solution A's simplicity is more aligned with the core requirements.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "efficiency"
+      },
+      {
+        "criterion_id": "c15",
+        "label": null,
+        "criterion": "The solution includes a 'Forgot Password' recovery path that aligns with common user expectations for login processes.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes a detailed 'Forgot Password' recovery path with multiple methods (email, phone, security questions), which aligns well with common user expectations. Solution A mentions 'Forgot Password' but does not provide detailed recovery steps. Solution B's approach is more aligned with typical user expectations.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "OTHERS"
+      },
+      {
+        "criterion_id": "c17",
+        "label": null,
+        "criterion": "The solution includes a clear and concise title or label for the flowchart.",
+        "judgment": "tie",
+        "confidence": "high",
+        "rationale": "Both solutions lack explicit titles or labels for the flowchart itself. While Solution A starts with 'Start' and ends with 'End,' and Solution B uses similar start/end points, neither provides an overarching title. Since neither solution includes a title, they are equally incomplete in this regard.",
+        "evidence_basis": [
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      },
+      {
+        "criterion_id": "c19",
+        "label": null,
+        "criterion": "The solution uses appropriate styling (e.g., colors, fonts) to enhance visual appeal without distracting from the content.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses more varied and intentional styling, such as color coding and node styles, to enhance visual appeal. Solution A uses a more uniform style, which is clean but less visually engaging. Solution B's styling improves visual appeal without distracting from the content.",
+        "evidence_basis": [
+          "screenshot"
+        ],
+        "mapped_aspect": "ui_ux_design"
+      }
+    ],
+    "psf_metadata": {
+      "n_iterations": 2,
+      "n_initial_criteria": 20,
+      "n_final_criteria": 7,
+      "n_ties_decomposed": 1,
+      "n_ties_remaining": 1,
+      "n_sub_criteria_generated": 10,
+      "n_sub_criteria_accepted": 1,
+      "n_rejected_redundancy": 9,
+      "n_rejected_conflicting": 0,
+      "consecutive_rejections_at_termination": 4,
+      "tie_rate_initial": 0.15,
+      "tie_rate_final": 0.14285714285714285,
+      "n_position_swap_consistent": 7,
+      "n_position_swap_filtered": 13
+    },
+    "narrative": "The monolithic judge picks **A**, disagreeing with the human label (**B**). CriterAlign decomposes the task into 20 atomic pairwise criteria; SCF (swap-consistency filtering) discards 13 order-sensitive ones, leaving 7 stable criterion-level verdicts. Combined with HPAG at the final-judge stage, the synthesis flips back to the human label.",
+    "id": "case_06",
+    "folder": "assets/examples/case_06",
+    "session_id": "da35763381df4892b11278eee2732c8d"
+  },
+  {
+    "instruction": "Create a small streamlit application read a .jsonl file which have multiple records.\nThe aplication should prvide option to input the name of the file.\nAfter reading the file, the application should show the each row one by one and each filed in a row ina text area\nUser should be able to navgate to each row one by one clicking a button\nTHe code section should be rendered as Code in the streamlit application for easy readability.\nA sample row from the file is given below.\n\n{\"text\": \"Write a function to find the minimum cost path to reach (m, n) from (0, 0) for the given cost matrix cost[][] and a position (m, n) in cost[][].\", \"code\": \"R = 3\\r\\nC = 3\\r\\ndef min_cost(cost, m, n): \\r\\n\\ttc = [[0 for x in range(C)] for x in range(R)] \\r\\n\\ttc[0][0] = cost[0][0] \\r\\n\\tfor i in range(1, m+1): \\r\\n\\t\\ttc[i][0] = tc[i-1][0] + cost[i][0] \\r\\n\\tfor j in range(1, n+1): \\r\\n\\t\\ttc[0][j] = tc[0][j-1] + cost[0][j] \\r\\n\\tfor i in range(1, m+1): \\r\\n\\t\\tfor j in range(1, n+1): \\r\\n\\t\\t\\ttc[i][j] = min(tc[i-1][j-1], tc[i-1][j], tc[i][j-1]) + cost[i][j] \\r\\n\\treturn tc[m][n]\", \"task_id\": 1, \"test_setup_code\": \"\", \"test_list\": [\"assert min_cost([[1, 2, 3], [4, 8, 2], [1, 5, 3]], 2, 2) == 8\", \"assert min_cost([[2, 3, 4], [5, 9, 3], [2, 6, 4]], 2, 2) == 12\", \"assert min_cost([[3, 4, 5], [6, 10, 4], [3, 7, 5]], 2, 2) == 16\"], \"challenge_test_list\": []}\n\n",
+    "category": "problem_solving",
+    "model_A": "qwen2.5-coder-32b-instruct",
+    "model_B": "o3-mini-2025-01-31",
+    "human_vote": "vote_model_B",
+    "monolithic_vote": "vote_model_A",
+    "criteralign_vote": "vote_model_B",
+    "code_A_path": "code_A.py",
+    "code_B_path": "code_B.txt",
+    "code_A_lang": "py",
+    "code_B_lang": "txt",
+    "has_screenshot_A": true,
+    "has_screenshot_B": true,
+    "has_exec_A": false,
+    "has_exec_B": false,
+    "mono_rationale": "Both solutions aim to create a Streamlit application that reads a .jsonl file and displays its contents row by row, allowing navigation through the records. However, Solution A is more aligned with the user's request and demonstrates better implementation compared to Solution B. Here's the reasoning: 1. Feature Implementation: Solution A accurately implements all requested features. It provides an option to upload a .jsonl file via a file uploader widget, reads the file, and displays each record one by one with navigation buttons. The code field is rendered as code, and all other fields are displayed appropriately. The navigation works seamlessly, and the interface is clean and intuitive. Solution B, while it attempts to implement similar functionality, falls short in several areas. Instead of providing a file uploader, it requires the user to manually enter the file name, which is less user-friendly and does not align with the request for an option to input the file name. Additionally, the code listing at the bottom of the app, while informative, is not part of the user's request and adds unnecessary complexity. 2. User Experience (UI/UX): Solution A offers a straightforward and intuitive interface. The file uploader is a standard and expected feature in such applications, making it easier for users to interact with the app. Solution B requires manual file name entry, which can lead to errors (e.g., typos in the file name). This approach is less user-friendly compared to a file uploader. 3. Code Efficiency and Readability: Solution A uses pandas to handle the JSONL file, which is efficient and concise. The use of session state variables ensures smooth navigation and state management. Solution B, while functional, manually processes the file line by line, which is less efficient than using established libraries like pandas. The inclusion of the entire code listing in the app is redundant and detracts from the user experience. 4. Completeness: Solution A fully meets the requirements without any omissions or unnecessary additions. Solution B fails to provide a file uploader, which is explicitly mentioned in the request, and includes extraneous elements like the full code listing. Given these points, Solution A is clearly better as it fulfills all the user's requirements accurately and efficiently, offering a superior user experience.",
+    "criteralign_rationale": "Solution B is clearly superior overall due to its stronger adherence to the user's requirements and better handling of edge cases and error scenarios. Key decisive factors include: 1) Solution B allows users to input the file name directly, aligning more closely with the user's request compared to Solution A's file uploader widget. 2) Solution B handles edge cases, such as an empty file, by providing clear feedback, whereas Solution A lacks this functionality. 3) Solution B includes robust error handling for file operations, displaying meaningful error messages, while Solution A does not address potential exceptions. 4) Solution B ensures better readability of nested structures by converting lists and dictionaries into formatted JSON strings, unlike Solution A. 5) Solution B's code is well-commented and structured, enhancing maintainability, whereas Solution A lacks sufficient comments. 6) Solution B includes a complete code listing, which is absent in Solution A, providing transparency and verification of the implementation. Although both solutions offer seamless navigation buttons, Solution B's comprehensive approach to error handling, edge case management, and code clarity makes it the preferred choice.",
+    "criteria_final": [
+      {
+        "id": "c1",
+        "criterion": "The solution allows users to input the name of the .jsonl file and load it successfully.",
+        "rationale": "This is a core requirement of the task, ensuring the application can read the specified file.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c3",
+        "criterion": "The solution includes navigation buttons ('Previous' and 'Next') to move through the rows of the .jsonl file.",
+        "rationale": "Navigation functionality is explicitly required in the task, and its presence is critical for user interaction.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c5",
+        "criterion": "The solution handles edge cases, such as an empty .jsonl file, gracefully by providing appropriate feedback.",
+        "rationale": "Handling edge cases like empty files is important for robustness and user experience.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c7",
+        "criterion": "The solution provides clear and informative error messages for file loading issues, such as invalid file paths.",
+        "rationale": "Error handling is essential for user-friendliness, especially when dealing with file operations.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c8",
+        "criterion": "The solution ensures that all fields of a record are displayed correctly, including nested structures like lists and dictionaries.",
+        "rationale": "Displaying all fields accurately is necessary to fulfill the task requirements fully.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c11",
+        "criterion": "The solution includes appropriate validation for the file input, such as checking for valid file names and formats.",
+        "rationale": "Validation ensures the application behaves predictably and avoids unexpected errors.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c13",
+        "criterion": "The solution's code is well-commented and structured, facilitating understanding and maintenance.",
+        "rationale": "Readable and maintainable code is valuable for long-term use and collaboration.",
+        "evidence_basis": [
+          "instruction",
+          "code"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c15",
+        "criterion": "The solution handles potential exceptions during file operations (e.g., file not found, permission errors) appropriately.",
+        "rationale": "Exception handling ensures the application remains stable and user-friendly under various conditions.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c17",
+        "criterion": "The solution's navigation buttons work seamlessly, allowing users to move through records without disruption.",
+        "rationale": "Smooth navigation is a key feature of the application, affecting user satisfaction.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "execution_output",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      },
+      {
+        "id": "c19",
+        "criterion": "The solution's code listing is complete and accurately reflects the implemented logic.",
+        "rationale": "Providing a clear code listing helps users understand the implementation details, which can influence preference.",
+        "evidence_basis": [
+          "instruction",
+          "code",
+          "screenshot"
+        ],
+        "priority": "medium",
+        "label": null,
+        "decisiveness": null,
+        "criterion_type": null,
+        "expected_disagreement": null
+      }
+    ],
+    "criterion_judgments_final": [
+      {
+        "criterion_id": "c1",
+        "label": null,
+        "criterion": "The solution allows users to input the name of the .jsonl file and load it successfully.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses a text input field where users can manually enter the file name, followed by a 'Load File' button to trigger the file loading process. In contrast, Solution A uses a file uploader widget, which requires users to browse and select the file directly. While both methods allow file loading, Solution B provides more flexibility by enabling direct input of the file name, which is closer to the instruction's requirement.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c3",
+        "label": null,
+        "criterion": "The solution includes navigation buttons ('Previous' and 'Next') to move through the rows of the .jsonl file.",
+        "judgment": "tie",
+        "confidence": "high",
+        "rationale": "Both Solution A and Solution B include 'Previous' and 'Next' buttons to navigate through the records. The implementation is functionally identical in both solutions, with no discernible differences in behavior or usability.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c5",
+        "label": null,
+        "criterion": "The solution handles edge cases, such as an empty .jsonl file, gracefully by providing appropriate feedback.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B explicitly checks if the parsed records list is empty after reading the file and displays an error message stating 'No records found in the file.' Solution A does not appear to handle this edge case explicitly in the provided code, as there is no visible check for an empty DataFrame after loading the file.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c7",
+        "label": null,
+        "criterion": "The solution provides clear and informative error messages for file loading issues, such as invalid file paths.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes a try-except block that catches general exceptions and displays a clear error message stating 'Error reading file: {str(e)}'. This ensures that any file-related issues are communicated to the user. Solution A does not provide any explicit error handling for file loading issues, leaving the user without feedback in case of errors.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c8",
+        "label": null,
+        "criterion": "The solution ensures that all fields of a record are displayed correctly, including nested structures like lists and dictionaries.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B explicitly converts lists and dictionaries into JSON strings with indentation for better readability before displaying them in text areas. Solution A does not perform this conversion, which may result in less readable output for nested structures. Solution B's approach ensures that all fields, including nested ones, are displayed in a user-friendly manner.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c11",
+        "label": null,
+        "criterion": "The solution includes appropriate validation for the file input, such as checking for valid file names and formats.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B validates the file input by attempting to open and read the file, catching exceptions if the file is invalid or inaccessible. Solution A relies solely on the file uploader widget, which does not perform additional validation beyond ensuring the file is selected. Solution B's approach is more robust in terms of input validation.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c13",
+        "label": null,
+        "criterion": "The solution's code is well-commented and structured, facilitating understanding and maintenance.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes detailed comments explaining each step of the code, such as initializing session state variables, handling file loading, and displaying records. Solution A has minimal comments, making it harder to understand the logic and purpose of certain sections. Solution B's commenting style enhances code readability and maintainability.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "explainability"
+      },
+      {
+        "criterion_id": "c15",
+        "label": null,
+        "criterion": "The solution handles potential exceptions during file operations (e.g., file not found, permission errors) appropriately.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B uses a try-except block to catch and handle exceptions during file operations, providing meaningful error messages to the user. Solution A does not include any exception handling for file operations, leaving potential errors unaddressed. Solution B's approach is more robust and user-friendly.",
+        "evidence_basis": [
+          "code"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c17",
+        "label": null,
+        "criterion": "The solution's navigation buttons work seamlessly, allowing users to move through records without disruption.",
+        "judgment": "tie",
+        "confidence": "high",
+        "rationale": "Both Solution A and Solution B implement navigation buttons that function correctly, allowing users to move through records smoothly. There are no observable issues with either implementation, and both solutions meet the requirement equally well.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "correctness"
+      },
+      {
+        "criterion_id": "c19",
+        "label": null,
+        "criterion": "The solution's code listing is complete and accurately reflects the implemented logic.",
+        "judgment": "B",
+        "confidence": "high",
+        "rationale": "Solution B includes a complete code listing in the application, which accurately reflects the implemented logic. Solution A does not include a code listing, making it impossible to verify the full implementation. Solution B's inclusion of the code listing is a clear advantage.",
+        "evidence_basis": [
+          "code",
+          "screenshot"
+        ],
+        "mapped_aspect": "maintainability"
+      }
+    ],
+    "psf_metadata": {
+      "n_iterations": 1,
+      "n_initial_criteria": 20,
+      "n_final_criteria": 10,
+      "n_ties_decomposed": 0,
+      "n_ties_remaining": 2,
+      "n_sub_criteria_generated": 12,
+      "n_sub_criteria_accepted": 0,
+      "n_rejected_redundancy": 12,
+      "n_rejected_conflicting": 0,
+      "consecutive_rejections_at_termination": 12,
+      "tie_rate_initial": 0.3,
+      "tie_rate_final": 0.2,
+      "n_position_swap_consistent": 10,
+      "n_position_swap_filtered": 10
+    },
+    "narrative": "The monolithic judge picks **A**, disagreeing with the human label (**B**). CriterAlign decomposes the task into 20 atomic pairwise criteria; SCF (swap-consistency filtering) discards 10 order-sensitive ones, leaving 10 stable criterion-level verdicts. Combined with HPAG at the final-judge stage, the synthesis flips back to the human label.",
+    "id": "case_07",
+    "folder": "assets/examples/case_07",
+    "session_id": "87871369ac794f1ab8009e6172c8b11a"
+  }
+]

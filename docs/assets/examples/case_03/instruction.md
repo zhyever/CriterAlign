@@ -1,0 +1,1 @@
+Could you use React state to create a poll where users vote and see results update instantly (without a server)?

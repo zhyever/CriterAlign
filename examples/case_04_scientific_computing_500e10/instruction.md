@@ -1,0 +1,2 @@
+Write a Streamlit app that processes a CSV of product inventory. Add: (1) Metrics like low-stock alerts and total stock value. (2) Bar charts showing stock levels by category. (3) An editable table interface for correcting quantities or prices. (4) Downloadable reports of the updated inventory.
+add an optional dumy data there for testing

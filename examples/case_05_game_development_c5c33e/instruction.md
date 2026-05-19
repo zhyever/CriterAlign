@@ -1,0 +1,1 @@
+Make Autonomous Traffic Simulation (Python + Pygame) – Simulate a grid of roads with AI-controlled cars following traffic rules. Cars should stop at red lights and avoid collisions.

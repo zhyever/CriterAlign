@@ -1,0 +1,54 @@
+# Judge-model registry for CriterAlign.
+#
+# The released pipeline ships with a single primary judge (Qwen2.5-VL-32B served
+# locally over vLLM) plus the synthesiser models needed if you re-generate the
+# guidance JSON from scratch. Add new entries here to register a different
+# judge; runtime API keys come from the standard environment variables
+# (OPENAI_API_KEY, AWS_*, etc.).
+
+model_mappings:
+
+  # ---------------------------------------------------------------------------
+  # Primary judge — Qwen2.5-VL-32B served via vLLM (OpenAI-compatible API).
+  # ---------------------------------------------------------------------------
+  qwen2.5-vl-32b:
+    model_id: openai/Qwen/Qwen2.5-VL-32B-Instruct
+    api_type: vllm
+    context_limit: 128000
+    min_request_interval: 0.001
+    api_base: http://localhost:8000/v1
+
+  # ---------------------------------------------------------------------------
+  # Synthesiser used to produce the bundled guidance JSON (Bedrock 1M beta).
+  # Only needed if you want to re-synthesise guidance/guidance_v2_sonnet46.json
+  # from scratch via `generate_human_rationales.py` + `generate_prompt_guidance.py`.
+  # ---------------------------------------------------------------------------
+  sonnet46-bedrock:
+    model_id: bedrock/eu.anthropic.claude-sonnet-4-6
+    api_type: litellm
+    context_limit: 1000000
+    min_request_interval: 1.0
+
+  # ---------------------------------------------------------------------------
+  # JSON-repair fallback used by `response_parser.py` when the judge produces
+  # malformed JSON. Optional — without it, malformed records go to the failed
+  # JSONL and you can retry with `--retry-failed`.
+  # ---------------------------------------------------------------------------
+  gpt-4.1-mini:
+    model_id: gpt-4.1-mini-2025-04-14
+    api_type: openai
+    context_limit: 1000000
+    min_request_interval: 0.5
+
+content_limits:
+  max_code_length: 20000
+  max_instruction_length: 5000
+  max_output_length: 3000
+  reserved_tokens: 10000
+
+image_settings:
+  enable_screenshot_compression: true
+  screenshot_max_size: [1024, 768]
+  screenshot_quality: 70
+  max_image_size: [1024, 1024]
+  jpeg_quality: 85

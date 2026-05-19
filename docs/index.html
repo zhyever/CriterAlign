@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CriterAlign — Criterion-Centric Rationale Alignment for Code Preference Judging</title>
+<meta name="description" content="CriterAlign adapts criterion-based LLM judging to pairwise code preference prediction via pairwise criterion verdicts, batched tie-driven refinement (BTCR), swap-consistency filtering (SCF), and Human-Preference-Aligned Guidance (HPAG).">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github-dark.min.css">
+</head>
+<body>
+<header class="hero">
+  <h1>CriterAlign</h1>
+  <p class="tagline">Criterion-Centric Rationale Alignment for Code Preference Judging.</p>
+  <p class="authors">
+    <a href="https://zhyever.github.io/">Zhenyu Li</a> ·
+    <a href="https://aleksandarcvejic.github.io/">Aleksandar Cvejić</a> ·
+    <a href="https://lovesnowbest.site/">Zehui Chen</a> ·
+    <a href="https://peterwonka.net/">Peter Wonka</a>
+  </p>
+  <nav class="badges">
+    <a class="badge" href="#method">Method</a>
+    <a class="badge" href="#results">Results</a>
+    <a class="badge" href="#examples">Examples</a>
+    <a class="badge" aria-disabled="true" title="Coming soon">arXiv (soon)</a>
+    <a class="badge primary" href="https://github.com/zhyever/CriterAlign">Code</a>
+  </nav>
+  <figure class="teaser">
+    <img src="assets/figures/teaser.png" alt="CriterAlign teaser: offline HPAG synthesis from human and judge rationales, then injection into the frozen judge at inference time.">
+    <figcaption>
+      <strong>Figure 1.</strong> Learning human preference guidance for code judging.
+      Given the same coding task and two candidate responses, human and LLM judges may
+      disagree. CriterAlign analyses these disagreements on a held-out training split,
+      summarises recurring rationale gaps into <strong>HPAG</strong>
+      (Human-Preference-Aligned Guidance), and injects HPAG into every stage of a
+      frozen judge at inference time.
+    </figcaption>
+  </figure>
+</header>
+
+<main>
+
+<section id="tldr">
+  <h2>TL;DR</h2>
+  <ul>
+    <li><strong>Pointwise rubric pipelines are mis-matched for pairwise preference.</strong>
+      On BigCodeReward, off-the-shelf criterion-generation baselines all
+      underperform a strong monolithic judge.</li>
+    <li><strong>CriterAlign makes the criterion pipeline pairwise.</strong> Direct
+      <code>A / B / tie / insufficient</code> criterion verdicts, batched
+      tie-driven refinement (<strong>BTCR</strong>), and swap-consistency criterion
+      filtering (<strong>SCF</strong>) replace pointwise scoring + heuristic
+      aggregation.</li>
+    <li><strong>HPAG carries the rest of the lift.</strong> Compact natural-language
+      guidance distilled offline from human–judge rationale gaps — global
+      (<strong>G-HPAG</strong>) plus per-category (<strong>C-HPAG</strong>) — is
+      injected into the criterion generator, criterion judge, and final judge.</li>
+    <li><strong>+5.9 pp over a strong monolithic judge</strong> with a fixed
+      Qwen2.5-VL-32B (60.4 % → 66.3 % validation accuracy), and gains generalise to
+      other judge backbones.</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <p>
+    CriterAlign converts a single preference judgement into four small,
+    pairwise-aware LLM calls. The same judge model is used at every stage; the
+    only thing injected is HPAG, distilled offline from a 20 % training split.
+  </p>
+  <figure class="pipeline-fig">
+    <img src="assets/figures/pipeline.png" alt="Inference pipeline comparison: monolithic judge vs RRD pointwise pipelines vs CriterAlign pairwise pipeline with BTCR, SCF, and HPAG.">
+    <figcaption>
+      <strong>Figure 2.</strong> Inference pipeline comparison. Monolithic judges
+      use fixed or implicit criteria; rubric-based methods such as RRD generate
+      criteria but rely on pointwise scoring. CriterAlign synthesises
+      <strong>HPAG</strong> offline from the training split and injects it into a
+      pairwise rubric-based pipeline. Orange highlights our contributions:
+      <strong>BTCR</strong> (batched tie-driven criterion refinement),
+      <strong>SCF</strong> (swap-consistency criterion filtering), and HPAG.
+    </figcaption>
+  </figure>
+  <ol class="pipeline">
+    <li>
+      <strong>① Criterion generation (with HPAG).</strong> Given the instruction,
+      both candidate responses, and any execution / visual evidence, the judge
+      proposes ~20 atomic, evidence-grounded, <em>comparative</em> criteria.
+      HPAG steers the generator toward dimensions humans actually care about.
+    </li>
+    <li>
+      <strong>② Pairwise criterion judging (with HPAG).</strong> For each
+      criterion the judge outputs
+      <code>v ∈ {A, B, tie, insufficient}</code> directly — comparative evidence,
+      not two independent pointwise scores.
+    </li>
+    <li>
+      <strong>③ BTCR — Batched Tie-Driven Criterion Refinement.</strong> Coarse
+      tied criteria are decomposed (in one batched call) into up to two finer
+      comparative sub-criteria, filtered for redundancy / conflict, and re-judged.
+    </li>
+    <li>
+      <strong>④ SCF — Swap-Consistency Criterion Filtering.</strong> Each
+      criterion is re-judged with the candidate order swapped. We keep only the
+      criteria whose verdict survives the swap operator
+      <code>π(A)=B, π(B)=A, π(tie)=tie</code> — order-sensitive criteria are
+      discarded as unreliable evidence.
+    </li>
+    <li>
+      <strong>⑤ Final judge (with HPAG).</strong> The surviving criterion–verdict
+      pairs are fed as comparative evidence into a final LLM call that
+      synthesises the overall preference. HPAG guides how the evidence is
+      weighted.
+    </li>
+  </ol>
+  <p>
+    HPAG is synthesised <em>once</em>, offline, from the held-out training split
+    (~728 examples) by comparing human preference labels with monolithic-judge
+    predictions and rationales. It is frozen at inference: every test instance
+    sees the same global + category-level guidance.
+  </p>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <p>BigCodeReward validation (n = 3,785), Qwen2.5-VL-32B judge, execution
+     outputs and screenshots provided.</p>
+
+  <figure class="table-fig">
+    <img src="assets/figures/table_main.png" alt="Table 1 — Main results on BigCodeReward validation. CriterAlign reaches 66.3% vs 60.4% for the monolithic Qwen2.5-VL-32B baseline, outperforming reproduced criterion-generation baselines by a large margin.">
+    <figcaption><strong>Table 1.</strong> Main results — CriterAlign vs. the monolithic baseline and reproduced criterion-generation pipelines.</figcaption>
+  </figure>
+
+  <figure class="table-fig">
+    <img src="assets/figures/table_ablation.png" alt="Table 2 — Component ablation: pairwise RRD, BTCR, G-HPAG, SCF, and C-HPAG each add to the cumulative gain that takes the pipeline from 60.4% (monolithic) to 66.3% (full CriterAlign).">
+    <figcaption><strong>Table 2.</strong> Component ablation — cumulative gains from pairwise criterion judging, BTCR, SCF, and HPAG.</figcaption>
+  </figure>
+</section>
+
+<section id="examples">
+  <h2>Before &amp; after HPAG</h2>
+  <p>
+    Below are seven real validation cases where the monolithic Qwen2.5-VL-32B
+    judge picks the wrong solution and CriterAlign (pairwise pipeline + BTCR +
+    SCF + HPAG) picks the human-preferred one. Click through the cases, then
+    toggle between the <em>Without HPAG</em> (monolithic) verdict and the
+    <em>With CriterAlign</em> per-criterion breakdown to see what changes.
+  </p>
+
+  <div id="viewer" class="viewer">
+    <div class="case-tabs" id="case-tabs" role="tablist" aria-label="Case studies"></div>
+    <div class="meta" id="meta"></div>
+
+    <details class="instruction" open>
+      <summary>Instruction</summary>
+      <pre id="instruction"></pre>
+    </details>
+
+    <div class="solutions">
+      <div class="solution">
+        <h3>Solution A</h3>
+        <div class="shot-or-exec" id="visual-a"></div>
+        <details><summary>Code</summary><pre><code id="code-a"></code></pre></details>
+      </div>
+      <div class="solution">
+        <h3>Solution B</h3>
+        <div class="shot-or-exec" id="visual-b"></div>
+        <details><summary>Code</summary><pre><code id="code-b"></code></pre></details>
+      </div>
+    </div>
+
+    <div class="verdict-tabs" role="tablist" aria-label="Verdict view">
+      <button data-view="without" class="active" id="tab-without">Without HPAG (monolithic)</button>
+      <button data-view="with" id="tab-with">With CriterAlign (BTCR + SCF + HPAG)</button>
+    </div>
+
+    <div id="verdict-without" class="verdict-view active">
+      <div class="verdict-card wrong">
+        <span class="verdict-label">Monolithic verdict:</span>
+        <span class="verdict-vote" id="mono-vote"></span>
+        <span class="verdict-status" id="mono-status"></span>
+      </div>
+      <p class="rationale" id="mono-rationale"></p>
+    </div>
+
+    <div id="verdict-with" class="verdict-view">
+      <div class="verdict-card right">
+        <span class="verdict-label">CriterAlign verdict:</span>
+        <span class="verdict-vote" id="crit-vote"></span>
+        <span class="verdict-status" id="crit-status"></span>
+      </div>
+      <p class="psf-summary" id="psf-summary"></p>
+      <table class="criteria">
+        <thead>
+          <tr><th>#</th><th>Surviving criterion</th><th>Verdict</th><th>Conf.</th></tr>
+        </thead>
+        <tbody id="criteria-rows"></tbody>
+      </table>
+      <p class="rationale" id="crit-rationale"></p>
+    </div>
+
+    <div class="narrative" id="narrative"></div>
+  </div>
+</section>
+
+<!-- Citation hidden until the arXiv version is ready.
+<section id="cite">
+  <h2>Citation</h2>
+  <pre class="bibtex" id="bibtex">@article{criteralign2026,
+  title   = {CriterAlign: Criterion-Centric Rationale Alignment for Code Preference Judging},
+  author  = {Anonymous},
+  year    = {2026},
+  journal = {arXiv preprint}
+}</pre>
+  <button id="copy-bibtex" class="copy-btn">Copy BibTeX</button>
+</section>
+-->
+
+
+</main>
+
+<footer>
+  <p>
+    Released under the MIT License.
+    Built on <a href="https://huggingface.co/datasets/bigcode/bigcodereward">BigCodeReward</a>
+    and <a href="https://huggingface.co/datasets/bigcode/bigcodearena-preference-5k">BigCodeArena Preference-5k</a>.
+  </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

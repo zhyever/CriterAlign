@@ -1,0 +1,248 @@
+[
+  {
+    "criterion_id": "c1",
+    "label": null,
+    "criterion": "The solution successfully displays a visual keyboard with keys that highlight when pressed.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A displays a fully rendered keyboard with keys that change color when pressed, as seen in the screenshot. In contrast, Solution B shows a basic keyboard layout, but the highlighting mechanism is not visible in the provided screenshot. Solution A's implementation is more robust and visually confirms key presses.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c2",
+    "label": null,
+    "criterion": "The solution accurately tracks and displays the text being typed in real-time.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions appear to track and display typed text correctly. Solution A uses a `typed_text` variable updated in real-time, and Solution B similarly updates its `typed_text`. Neither solution shows any issues with real-time tracking in the provided artifacts.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c3",
+    "label": null,
+    "criterion": "The solution calculates and displays the typing speed (WPM) correctly.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions implement WPM calculation correctly. Solution A uses a `calculate_wpm` method, while Solution B directly computes WPM within the loop. Both methods appear to handle the calculation accurately, and the WPM is displayed in the screenshots.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c4",
+    "label": null,
+    "criterion": "The solution handles backspace functionality correctly by removing characters from the typed text.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions handle backspace functionality correctly. Solution A removes the last character with `tracker.typed_text = tracker.typed_text[:-1]`, and Solution B uses a similar approach with `typed_text = typed_text[:-1]`. There are no observable issues in either implementation.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c5",
+    "label": null,
+    "criterion": "The solution includes a properly functioning space bar that adds spaces to the typed text.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A includes a dedicated space bar that adds spaces to the typed text, as evidenced by the code (`tracker.typed_text += \" \"`). Solution B also includes a space bar, but it is not visibly highlighted in the screenshot, suggesting potential issues with its functionality compared to Solution A.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c6",
+    "label": null,
+    "criterion": "The solution visually distinguishes between active (pressed) and inactive keys.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A uses distinct colors (`GREEN` for active keys and `GRAY` for inactive keys) to visually distinguish between pressed and unpressed keys, as seen in the screenshot. Solution B does not show any visual distinction in the provided screenshot, making it less effective in this regard.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c7",
+    "label": null,
+    "criterion": "The solution maintains a consistent and readable layout for the keyboard and text display.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A provides a more consistent and readable layout, with clear separation between the keyboard and the text display area. The text is neatly wrapped, and the keyboard is well-organized. Solution B's layout is simpler but lacks the polished look and text wrapping seen in Solution A.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c8",
+    "label": null,
+    "criterion": "The solution's keyboard layout matches standard QWERTY layouts, including proper spacing and key sizes.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A follows a standard QWERTY layout with proper spacing and key sizes, as seen in the screenshot. Solution B's layout is incomplete, missing some keys (e.g., numbers and symbols), and the space bar is not properly sized or positioned, making it less accurate compared to Solution A.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c9",
+    "label": null,
+    "criterion": "The solution's visual output matches the expected appearance, with clear and legible fonts.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A uses clear and legible fonts for both the keyboard labels and the typed text, as seen in the screenshot. Solution B's fonts are smaller and less legible, particularly for the space bar label, which is difficult to read.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c10",
+    "label": null,
+    "criterion": "The solution's keyboard responds smoothly to key presses and releases without lag.",
+    "judgment": "insufficient_evidence",
+    "confidence": "low",
+    "rationale": "The provided screenshots do not show dynamic interaction, so it is impossible to assess responsiveness or lag. Both solutions seem to have implemented key handling logic, but without observing live interaction, we cannot determine which is smoother.",
+    "evidence_basis": [],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c11",
+    "label": null,
+    "criterion": "The solution's WPM calculation updates dynamically as the user types.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions update WPM dynamically as the user types. Solution A recalculates WPM in every frame, and Solution B does the same. There are no observable differences in how dynamically the WPM is updated in the provided artifacts.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c12",
+    "label": null,
+    "criterion": "The solution handles edge cases, such as multiple simultaneous key presses, gracefully.",
+    "judgment": "A",
+    "confidence": "medium",
+    "rationale": "Solution A maintains a set of `active_keys` to track multiple simultaneous key presses, indicating a more robust handling of edge cases. While Solution B does not explicitly show handling of multiple key presses, its simpler implementation may not account for such scenarios as effectively as Solution A.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c13",
+    "label": null,
+    "criterion": "The solution's code is structured in a way that separates concerns (e.g., rendering, logic, input handling).",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A separates concerns effectively by using a `KeyboardTracker` class with distinct methods for rendering (`draw_keyboard`, `render_text`) and logic (`calculate_wpm`). Solution B mixes rendering and logic within the main loop, making it less modular and harder to maintain.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "maintainability"
+  },
+  {
+    "criterion_id": "c14",
+    "label": null,
+    "criterion": "The solution's code includes comments explaining key sections or complex logic.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B includes comments throughout the code, explaining sections like key handling and WPM calculation. Solution A, on the other hand, lacks comments, making it harder to understand the logic at a glance.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "explainability"
+  },
+  {
+    "criterion_id": "c15",
+    "label": null,
+    "criterion": "The solution's keyboard layout accommodates special keys (e.g., Shift, Enter) if mentioned in the task.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A includes support for special keys like `BACKSPACE` and `SPACE`, as seen in the code. Solution B only supports basic letter keys and a space bar, lacking support for additional special keys.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c16",
+    "label": null,
+    "criterion": "The solution's visual output is aesthetically pleasing and engaging.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A presents a cleaner and more visually appealing interface, with a well-organized layout, clear fonts, and distinct color schemes. Solution B's output is simpler and less polished, making it less engaging overall.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c17",
+    "label": null,
+    "criterion": "The solution's implementation adheres to the stated requirements without unnecessary complexity.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B implements the core requirements in a straightforward manner without unnecessary complexity. Solution A, while functional, introduces additional layers (like classes and more detailed keyboard layouts) that may be considered over-engineered for the given task.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "efficiency"
+  },
+  {
+    "criterion_id": "c18",
+    "label": null,
+    "criterion": "The solution's code is free of runtime errors during execution.",
+    "judgment": "tie",
+    "confidence": "high",
+    "rationale": "Both solutions appear to execute without runtime errors based on the provided code and screenshots. Neither shows signs of crashing or failing to run as intended.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "c19",
+    "label": null,
+    "criterion": "The solution's keyboard layout is ergonomic, with keys appropriately spaced and sized.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A's keyboard layout is ergonomic, with keys appropriately spaced and sized, as seen in the screenshot. Solution B's layout is less ergonomic, with uneven spacing and a misaligned space bar.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c20",
+    "label": null,
+    "criterion": "The solution's WPM display is prominently placed and easily readable.",
+    "judgment": "A",
+    "confidence": "high",
+    "rationale": "Solution A places the WPM display prominently at the top left corner of the screen, using a clear font size and color. Solution B's WPM display is smaller and less prominent, making it less noticeable and harder to read.",
+    "evidence_basis": [
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  }
+]

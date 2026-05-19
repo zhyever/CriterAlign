@@ -1,0 +1,299 @@
+[
+  {
+    "id": "c1",
+    "criterion": "The solution correctly updates the poll results instantly after a vote is cast.",
+    "rationale": "The task requires real-time updates, so this is a critical functional requirement.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c2",
+    "criterion": "The solution prevents voting without selecting an option.",
+    "rationale": "Ensuring users cannot vote without selecting an option is a basic requirement for correctness.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c3",
+    "criterion": "The solution displays the percentage of votes for each option correctly.",
+    "rationale": "Accurate percentage calculations are essential for providing meaningful results.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c4",
+    "criterion": "The solution resets the selected option after a vote is cast.",
+    "rationale": "Resetting the selection ensures users can vote again without confusion.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c5",
+    "criterion": "The solution uses radio buttons for option selection, ensuring only one option can be selected at a time.",
+    "rationale": "Radio buttons provide a clear UX for single-choice selection, aligning with typical poll behavior.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c6",
+    "criterion": "The solution visually distinguishes the selected option before voting.",
+    "rationale": "Feedback on the selected option enhances usability and reduces errors.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c7",
+    "criterion": "The solution includes a visual indicator (e.g., progress bar or animation) to show vote distribution.",
+    "rationale": "A visual representation of results makes the poll more engaging and informative.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c8",
+    "criterion": "The solution maintains consistent spacing and alignment throughout the UI.",
+    "rationale": "Consistent layout contributes to a polished and professional appearance.",
+    "evidence_basis": [
+      "instruction",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c9",
+    "criterion": "The solution disables the 'Vote' button when no option is selected.",
+    "rationale": "Disabling the button prevents accidental clicks and guides the user experience.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c10",
+    "criterion": "The solution provides a clear indication of the total number of votes cast.",
+    "rationale": "Displaying the total votes adds context to the poll results.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c11",
+    "criterion": "The solution handles edge cases, such as all options having zero votes, gracefully.",
+    "rationale": "Graceful handling of edge cases ensures the UI remains usable and informative.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c12",
+    "criterion": "The solution uses descriptive labels for options instead of generic names like 'Option 1'.",
+    "rationale": "Descriptive labels improve clarity and user understanding.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c13",
+    "criterion": "The solution includes animations or transitions to enhance the user experience.",
+    "rationale": "Animations can make the interaction feel smoother and more engaging.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c14",
+    "criterion": "The solution avoids redundant or unnecessary state management logic.",
+    "rationale": "Efficient state management contributes to performance and maintainability.",
+    "evidence_basis": [
+      "instruction",
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c15",
+    "criterion": "The solution organizes the code in a modular and readable manner.",
+    "rationale": "Readable code is easier to maintain and extend, which is valuable for future development.",
+    "evidence_basis": [
+      "instruction",
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c16",
+    "criterion": "The solution adheres to accessibility standards, such as proper labeling for form controls.",
+    "rationale": "Accessibility ensures the poll is usable by a wider audience.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c17",
+    "criterion": "The solution includes error messages or feedback for invalid actions (e.g., attempting to vote without selecting an option).",
+    "rationale": "Proper feedback improves the user experience and reduces frustration.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c18",
+    "criterion": "The solution ensures that the poll options are displayed in a consistent order.",
+    "rationale": "Consistent ordering helps users track their choices and compare results easily.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c19",
+    "criterion": "The solution includes a clear title or heading for the poll.",
+    "rationale": "A clear title enhances the overall presentation and user understanding.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c20",
+    "criterion": "The solution ensures that the poll results are responsive and adapt to different screen sizes.",
+    "rationale": "Responsiveness ensures the poll works well across devices.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  }
+]

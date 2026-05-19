@@ -1,0 +1,188 @@
+[
+  {
+    "id": "c5",
+    "criterion": "The solution uses radio buttons for option selection, ensuring only one option can be selected at a time.",
+    "rationale": "Radio buttons provide a clear UX for single-choice selection, aligning with typical poll behavior.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c7",
+    "criterion": "The solution includes a visual indicator (e.g., progress bar or animation) to show vote distribution.",
+    "rationale": "A visual representation of results makes the poll more engaging and informative.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c8",
+    "criterion": "The solution maintains consistent spacing and alignment throughout the UI.",
+    "rationale": "Consistent layout contributes to a polished and professional appearance.",
+    "evidence_basis": [
+      "instruction",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c13",
+    "criterion": "The solution includes animations or transitions to enhance the user experience.",
+    "rationale": "Animations can make the interaction feel smoother and more engaging.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c16",
+    "criterion": "The solution adheres to accessibility standards, such as proper labeling for form controls.",
+    "rationale": "Accessibility ensures the poll is usable by a wider audience.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c17",
+    "criterion": "The solution includes error messages or feedback for invalid actions (e.g., attempting to vote without selecting an option).",
+    "rationale": "Proper feedback improves the user experience and reduces frustration.",
+    "evidence_basis": [
+      "instruction",
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t28",
+    "criterion": "The solution ensures that the UI reflects the reset of the selected option by visually deselecting the previously chosen option.",
+    "rationale": "This sub-criterion evaluates whether the UI updates synchronously with the state reset, affecting user experience.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t29",
+    "criterion": "The solution displays the total number of votes in a prominent location, ensuring it is easily visible to users.",
+    "rationale": "This sub-criterion evaluates the placement and prominence of the total votes counter, which could affect usability.",
+    "evidence_basis": [
+      "code",
+      "artifact_screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t30",
+    "criterion": "The solution updates the total number of votes dynamically as votes are cast, without requiring a page refresh.",
+    "rationale": "This sub-criterion checks whether the total votes are updated in real-time, which could differ in implementation.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t31",
+    "criterion": "The solution ensures that the percentage display shows 'N/A' or a similar placeholder when all options have zero votes, rather than displaying '0%' or an error.",
+    "rationale": "This sub-criterion evaluates how gracefully the solutions handle the zero-vote scenario in terms of percentage display.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t39",
+    "criterion": "The solution ensures that the poll title is prominently displayed at the top of the UI, making it easily noticeable.",
+    "rationale": "This sub-criterion evaluates the placement and styling of the poll title, which could impact user experience.",
+    "evidence_basis": [
+      "code",
+      "artifact_screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t40",
+    "criterion": "The solution ensures that the poll title is dynamically updated if the poll topic changes, reflecting real-time changes.",
+    "rationale": "This sub-criterion checks whether the solutions support dynamic updates to the poll title, which could differ in implementation.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t54",
+    "criterion": "The solution provides a mechanism to reorder poll options if needed, ensuring flexibility in managing the list while preserving the original order by default.",
+    "rationale": "This sub-criterion evaluates whether the solution supports reordering options, which could reveal differences in implementation complexity and flexibility.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  }
+]

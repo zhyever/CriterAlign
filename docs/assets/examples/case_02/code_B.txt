@@ -1,0 +1,149 @@
+import asyncio
+import pygame
+import sys
+import time
+
+# Initialize Pygame
+pygame.init()
+
+# Screen dimensions
+WIDTH, HEIGHT = 1000, 600
+SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("On-Screen Keyboard Tracker")
+
+# Colors
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+GRAY = (180, 180, 180)
+BLUE = (0, 0, 255)
+GREEN = (0, 255, 0)
+
+# Fonts
+FONT = pygame.font.SysFont('Arial', 24)
+LARGE_FONT = pygame.font.SysFont('Arial', 32)
+
+# Keyboard layout including the Space key
+KEY_LAYOUT = [
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['Z','X','C','V','B','N','M'],
+    ['Space']  # Added Space key
+]
+
+# Key dimensions
+KEY_WIDTH = 60
+KEY_HEIGHT = 60
+KEY_MARGIN = 10
+
+# Starting positions
+START_X = (WIDTH - (len(KEY_LAYOUT[0]) * (KEY_WIDTH + KEY_MARGIN))) // 2
+START_Y = 200
+
+# Track pressed keys
+pressed_keys = set()
+
+# Typed text
+typed_text = ""
+
+# Timing for WPM
+start_time = None
+word_count = 0
+wpm = 0
+
+# Create key rectangles
+keys = []
+for row_index, row in enumerate(KEY_LAYOUT):
+    row_keys = []
+    # Calculate row-specific starting X to center shorter rows
+    row_length = len(row)
+    row_start_x = START_X - ((len(KEY_LAYOUT[0]) - row_length) * (KEY_WIDTH + KEY_MARGIN)) // 2
+    for key_index, key in enumerate(row):
+        if key == 'Space':
+            # Make the space bar wider
+            x = row_start_x + key_index * (KEY_WIDTH + KEY_MARGIN)
+            y = START_Y + row_index * (KEY_HEIGHT + KEY_MARGIN)
+            rect = pygame.Rect(x, y, KEY_WIDTH * 5 + KEY_MARGIN * 4, KEY_HEIGHT)  # Space bar spans 5 regular keys
+            row_keys.append({'key': key, 'rect': rect})
+        else:
+            x = row_start_x + key_index * (KEY_WIDTH + KEY_MARGIN)
+            y = START_Y + row_index * (KEY_HEIGHT + KEY_MARGIN)
+            rect = pygame.Rect(x, y, KEY_WIDTH, KEY_HEIGHT)
+            row_keys.append({'key': key, 'rect': rect})
+    keys.append(row_keys)
+
+async def main():
+    global pressed_keys, typed_text, start_time, word_count, wpm
+    clock = pygame.time.Clock()
+    running = True
+
+    while running:
+        SCREEN.fill(GRAY)
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+                pygame.quit()
+                sys.exit()
+
+            elif event.type == pygame.KEYDOWN:
+                pygame_key = event.key
+                key_name = pygame.key.name(pygame_key).upper()
+                
+                # Handle special keys
+                if key_name == 'RETURN':
+                    typed_text += '\n'
+                elif key_name == 'BACKSPACE':
+                    typed_text = typed_text[:-1]
+                elif key_name == 'SPACE':
+                    typed_text += ' '
+                elif len(key_name) == 1 and key_name.isalpha():
+                    typed_text += key_name
+                pressed_keys.add('SPACE' if key_name == 'SPACE' else key_name)
+
+                if not start_time:
+                    start_time = time.time()
+
+            elif event.type == pygame.KEYUP:
+                pygame_key = event.key
+                key_name = pygame.key.name(pygame_key).upper()
+                pressed_keys.discard('SPACE' if key_name == 'SPACE' else key_name)
+
+        # Draw keys
+        for row in keys:
+            for key in row:
+                if key['key'] == 'Space':
+                    display_key = 'Space'
+                else:
+                    display_key = key['key']
+                
+                color = BLUE if display_key in pressed_keys else WHITE
+                pygame.draw.rect(SCREEN, color, key['rect'])
+                pygame.draw.rect(SCREEN, BLACK, key['rect'], 2)
+                
+                # Adjust font size for space bar
+                if display_key == 'Space':
+                    text_surface = FONT.render('Space', True, BLACK)
+                else:
+                    text_surface = FONT.render(display_key, True, BLACK)
+                
+                text_rect = text_surface.get_rect(center=key['rect'].center)
+                SCREEN.blit(text_surface, text_rect)
+
+        # Display typed text
+        text_surface = LARGE_FONT.render(typed_text, True, BLACK)
+        SCREEN.blit(text_surface, (50, 50))
+
+        # Calculate WPM
+        if start_time:
+            elapsed_minutes = (time.time() - start_time) / 60
+            word_count = len(typed_text.split())
+            wpm = word_count / elapsed_minutes if elapsed_minutes > 0 else 0
+        wpm_surface = LARGE_FONT.render(f"WPM: {int(wpm)}", True, GREEN)
+        SCREEN.blit(wpm_surface, (WIDTH - 200, 50))
+
+        pygame.display.flip()
+        await asyncio.sleep(0)
+        clock.tick(60)
+
+if __name__ == "__main__":
+    asyncio.run(main())

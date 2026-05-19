@@ -1,0 +1,129 @@
+[
+  {
+    "criterion_id": "c4",
+    "label": null,
+    "criterion": "The solution calculates and displays low-stock alerts based on a configurable threshold.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B implements a slider for setting a configurable threshold for low-stock alerts, which is a more user-friendly and dynamic approach. Solution A uses a fixed threshold and does not provide a way for users to adjust it interactively.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "OTHERS"
+  },
+  {
+    "criterion_id": "c7",
+    "label": null,
+    "criterion": "The solution includes an editable table interface for modifying quantities and prices.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B uses Streamlit's `st.data_editor`, which provides a more polished and interactive table interface for editing quantities and prices. Solution A uses a custom implementation with expanders and number inputs, which is less intuitive and harder to navigate compared to B's approach.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "c14",
+    "label": null,
+    "criterion": "The solution allows users to dynamically adjust the low-stock alert threshold and reflects changes immediately.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B uses a slider for dynamically adjusting the low-stock alert threshold, and the metrics section reflects these changes in real-time. Solution A does not provide a dynamic adjustment mechanism for the threshold.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "OTHERS"
+  },
+  {
+    "criterion_id": "c16",
+    "label": null,
+    "criterion": "The solution includes a clear indication when the dummy data is being used instead of uploaded data.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B explicitly shows a checkbox labeled 'Use Dummy Data' and provides feedback ('Using dummy data') when this option is selected. Solution A does not have a clear indicator for when dummy data is being used.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "t22",
+    "label": null,
+    "criterion": "The solution ensures that the total stock value is recalculated dynamically whenever the user modifies the quantity or price in the editable table.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B uses Streamlit's `st.data_editor`, which inherently supports dynamic updates. The `calculate_total_stock_value` function is called after the user interacts with the editable table, ensuring the total stock value is recalculated dynamically. On the other hand, Solution A uses a loop to create individual widgets for each row, which does not automatically trigger recalculation of metrics upon edits. While Solution A attempts to store the dataframe in session state, it lacks explicit logic to ensure dynamic recalculation of metrics after edits.",
+    "evidence_basis": [
+      "code",
+      "execution_output"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "t23",
+    "label": null,
+    "criterion": "The solution includes a confirmation message or visual cue indicating that the CSV file has been successfully downloaded.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B does not include any explicit confirmation message or visual cue to indicate successful download. However, Solution A also lacks such a confirmation mechanism. Since neither solution provides a confirmation, this criterion is effectively tied due to the absence of any indication of success in either case.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "ui_ux_design"
+  },
+  {
+    "criterion_id": "t24",
+    "label": null,
+    "criterion": "The solution ensures that the download button is disabled or appropriately labeled when no data is available to download.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B disables the download button when no data is available by checking if `inventory_data` is `None`. This is evident in the conditional logic surrounding the download button. In contrast, Solution A does not appear to disable the download button under any circumstances, even when no data is available. Therefore, Solution B better satisfies this criterion by ensuring the button is appropriately managed.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "t25",
+    "label": null,
+    "criterion": "The solution ensures that the downloaded CSV file includes all columns present in the editable table, including any newly added or renamed columns.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B uses `inventory_data.to_csv(buffer, index=False)` to export the entire dataframe, which includes all columns present in the editable table. Solution A, however, uses `convert_df(edited_df)` to convert the dataframe to CSV, but there is no explicit evidence that it accounts for dynamically added or renamed columns. Thus, Solution B is more robust in handling column changes during editing.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "correctness"
+  },
+  {
+    "criterion_id": "t27",
+    "label": null,
+    "criterion": "The solution includes comments explaining the purpose and logic behind the implementation of the low-stock alert calculation.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B includes a comment (`# Function to calculate low-stock alerts`) directly above the `calculate_low_stock` function, explaining its purpose. Solution A does not provide any comments specifically explaining the logic behind the low-stock alert calculation, making Solution B more explainable in this regard.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "explainability"
+  },
+  {
+    "criterion_id": "t28",
+    "label": null,
+    "criterion": "The solution provides inline comments for any custom or non-obvious data transformations applied before generating the bar chart.",
+    "judgment": "B",
+    "confidence": "high",
+    "rationale": "Solution B includes a comment (`# Function to create a bar chart of stock levels by category`) above the `plot_stock_levels` function, which outlines the purpose of the transformation. Solution A does not provide any comments explaining the logic or transformations applied before generating the bar chart, making Solution B more explainable in this regard.",
+    "evidence_basis": [
+      "code"
+    ],
+    "mapped_aspect": "explainability"
+  }
+]

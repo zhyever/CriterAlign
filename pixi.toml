@@ -1,0 +1,23 @@
+[workspace]
+name = "criteralign"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tasks]
+download-data = "python scripts/download_data.py"
+
+# vLLM serving for the primary judge (Qwen2.5-VL-32B on 4 GPUs).
+# Override via env vars: MODEL, PORT, TP, MAX_MODEL_LEN. Extra flags pass through.
+vllm-check = "python -c 'import vllm, torch; print(\"vllm\", vllm.__version__, \"| torch\", torch.__version__, \"| cuda\", torch.cuda.is_available(), \"| devices\", torch.cuda.device_count())'"
+vllm-serve = "bash scripts/start_vllm_mgpus.sh"
+vllm-serve-qwen32b = { cmd = "bash scripts/start_vllm_mgpus.sh", env = { MODEL = "Qwen/Qwen2.5-VL-32B-Instruct", TP = "4", MAX_MODEL_LEN = "128000", PORT = "8000" } }
+vllm-serve-qwen7b  = { cmd = "bash scripts/start_vllm_mgpus.sh", env = { MODEL = "Qwen/Qwen2.5-VL-7B-Instruct",  TP = "1", MAX_MODEL_LEN = "32768", PORT = "8000" } }
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+
+[pypi-dependencies]
+criteralign = { path = ".", editable = true }
+vllm = "==0.8.5.post1"

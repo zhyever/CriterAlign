@@ -1,0 +1,140 @@
+[
+  {
+    "id": "c4",
+    "criterion": "The solution calculates and displays low-stock alerts based on a configurable threshold.",
+    "rationale": "Low-stock alerts are a key feature, and the threshold should be adjustable to meet different business needs.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c7",
+    "criterion": "The solution includes an editable table interface for modifying quantities and prices.",
+    "rationale": "An interactive table is necessary for allowing users to update inventory details.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c14",
+    "criterion": "The solution allows users to dynamically adjust the low-stock alert threshold and reflects changes immediately.",
+    "rationale": "Dynamic adjustment of thresholds enhances flexibility and user control.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "c16",
+    "criterion": "The solution includes a clear indication when the dummy data is being used instead of uploaded data.",
+    "rationale": "Users should know whether they are working with real or test data.",
+    "evidence_basis": [
+      "code",
+      "screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t22",
+    "criterion": "The solution ensures that the total stock value is recalculated dynamically whenever the user modifies the quantity or price in the editable table.",
+    "rationale": "The parent criterion assessed static correctness, but this sub-criterion evaluates whether the total stock value is updated in real-time, which could vary between the solutions.",
+    "evidence_basis": [
+      "code",
+      "artifact_screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t23",
+    "criterion": "The solution includes a confirmation message or visual cue indicating that the CSV file has been successfully downloaded.",
+    "rationale": "The parent criterion assessed basic functionality, but this sub-criterion evaluates whether the user receives feedback upon successful download, which could differ between the solutions.",
+    "evidence_basis": [
+      "code",
+      "artifact_screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t24",
+    "criterion": "The solution ensures that the download button is disabled or appropriately labeled when no data is available to download.",
+    "rationale": "The parent criterion assessed basic functionality, but this sub-criterion evaluates whether the download feature is conditionally enabled, which could vary between the solutions.",
+    "evidence_basis": [
+      "code",
+      "artifact_screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t25",
+    "criterion": "The solution ensures that the downloaded CSV file includes all columns present in the editable table, including any newly added or renamed columns.",
+    "rationale": "The parent criterion assessed basic functionality, but this sub-criterion evaluates whether the structure of the downloaded file matches the editable table, which could differ between the solutions.",
+    "evidence_basis": [
+      "code",
+      "artifact_screenshot"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t27",
+    "criterion": "The solution includes comments explaining the purpose and logic behind the implementation of the low-stock alert calculation.",
+    "rationale": "The parent criterion assessed general documentation, but this sub-criterion focuses on a specific function where the solutions may differ in detail.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  },
+  {
+    "id": "t28",
+    "criterion": "The solution provides inline comments for any custom or non-obvious data transformations applied before generating the bar chart.",
+    "rationale": "The parent criterion assessed general documentation, but this sub-criterion evaluates whether complex data processing steps are explained, which could vary between the solutions.",
+    "evidence_basis": [
+      "code"
+    ],
+    "priority": "medium",
+    "label": null,
+    "decisiveness": null,
+    "criterion_type": null,
+    "expected_disagreement": null
+  }
+]
